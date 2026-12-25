@@ -1159,6 +1159,22 @@ input[type="range"]::-webkit-slider-thumb{
   .hero-giant .hero-title{animation:none!important;opacity:1!important;transform:none!important}
 }
 
+
+/* Muse aesthetic pass */
+:root{--muted:#CFC8BA}
+.sec{padding:72px 0}
+.sec-p{font-size:16px;color:#D8D2C6}
+.hero{padding:76px 0 28px}
+.hero-giant{top:6%}
+.hero-giant span{font-size:clamp(38px,8vw,104px);letter-spacing:.08em;color:rgba(237,232,223,.96)}
+.hero-car-plane{width:min(1100px,100vw);margin-top:clamp(90px,14vh,160px)}
+.hero-id h1{font-size:clamp(26px,3.4vw,40px)}
+.rating-pill{font-size:14px;padding:7px 14px}
+.hero-foot{font-size:14px;color:#D8D2C6}
+.btn{padding:13px 28px;font-size:15px}
+.kicker{font-size:13px}
+body{font-size:16px}
+@media(max-width:640px){.hero-giant span{font-size:44px}.hero-car-plane{width:124vw;margin-left:-12vw}.sec{padding:56px 0}.nav-links{display:none}}
 </style>
 </head>
 <body>
@@ -1405,7 +1421,7 @@ input[type="range"]::-webkit-slider-thumb{
           <div id="cfgTint" class="cfg-tint" aria-hidden="true"></div>
           <div class="cfg-env" aria-hidden="true"></div>
           <div class="cfg-badges">
-            <span class="chip" id="cfgColorBadge">色票：黑曜原漆</span>
+            <span class="chip" id="cfgColorBadge">色票：槍灰原漆</span>
             <span class="chip" id="cfgWheelBadge">輪圈：鍛造黑曜五輻 · 暗室光棚</span>
           </div>
         </div>
@@ -1414,7 +1430,7 @@ input[type="range"]::-webkit-slider-thumb{
           <div>
             <span class="cfg-label">01 選擇車色色票</span>
             <div class="swatches" role="group" aria-label="六款車色選擇">
-              <button class="sw active" type="button" data-color="#14161A" data-op="0.38" data-cname="黑曜原漆"><i style="background:#14161A"></i>黑曜原漆</button>
+              <button class="sw active" type="button" data-color="#14161A" data-op="0.38" data-cname="槍灰原漆"><i style="background:#14161A"></i>槍灰原漆</button>
               <button class="sw" type="button" data-color="#C9A96E" data-op="0.76" data-cname="香檳鎏金"><i style="background:#C9A96E"></i>香檳鎏金</button>
               <button class="sw" type="button" data-color="#DCD5C7" data-op="0.68" data-cname="象牙陶瓷"><i style="background:#DCD5C7"></i>象牙陶瓷</button>
               <button class="sw" type="button" data-color="#6A7178" data-op="0.72" data-cname="消光鈦灰"><i style="background:#6A7178"></i>消光鈦灰</button>
@@ -1697,7 +1713,7 @@ window.addEventListener('DOMContentLoaded',function(){
   const cfgGoLine=document.getElementById('cfgGoLine');
 
   const cfgState={
-    color:'黑曜原漆',
+    color:'槍灰原漆',
     wheel:'鍛造黑曜五輻',
     wheelImg:'img/v2_01_car_master.webp',
     wheelFilter:'none',
