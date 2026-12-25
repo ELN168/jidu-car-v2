@@ -225,7 +225,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .split-line.flip::after{left:auto;right:10px}
 .split-line::after{
-  content:"光澤差分";position:absolute;top:16px;left:10px;white-space:nowrap;
+  content:"對比示意";position:absolute;top:16px;left:10px;white-space:nowrap;
   font-size:11px;letter-spacing:.12em;padding:3px 8px;border-radius:4px;
   background:rgba(9,10,13,.8);color:var(--gold);border:1px solid var(--gold-dim);
 }
@@ -1193,7 +1193,7 @@ body{font-size:16px}
       <a href="#act5">工藝視差</a>
       <a href="#act6">專屬選配</a>
     </nav>
-    <a class="btn btn-gold btn-sm nav-cta" href="tel:+886958860298" target="_blank" rel="noopener">電話預約</a>
+    <a class="btn btn-gold btn-sm nav-cta" href="tel:+886958860298">電話預約 0958-860-298</a>
   </div>
 </header>
 
@@ -1210,7 +1210,7 @@ body{font-size:16px}
         <h1 class="hero-title">光的工藝室</h1>
       </div>
       <div class="hero-car-plane" data-parallax="-10">
-        <img class="png-cutout" fetchpriority="high" decoding="async" src="img/v2_07_car_green.webp" width="959" height="1200" data-asset="v2_07" data-chroma="green" alt="黑曜車體於光棚中景視差呈現">
+        <img class="png-cutout" fetchpriority="high" decoding="async" src="img/v2_07_car_green.webp" width="959" height="1200" data-asset="v2_07" data-chroma="green" alt="銀灰示意車於光棚中景呈現">
       </div>
       <div class="hero-fg-plane" data-parallax="-26" aria-hidden="true">
         <img loading="lazy" class="png-cutout" decoding="async" src="img/v2_09_hero_fg_green.webp" width="675" height="1200" data-asset="v2_09" data-chroma="green" alt="">
@@ -1219,11 +1219,11 @@ body{font-size:16px}
 
     <div class="hero-bottom">
       <div class="hero-cta">
-        <a class="btn btn-gold hero-cta-main" href="tel:+886958860298" target="_blank" rel="noopener">電話預約</a>
+        <a class="btn btn-gold hero-cta-main" href="tel:+886958860298">電話預約 0958-860-298</a>
         <a class="hero-cta-sub" href="#act2">看作品 →</a>
       </div>
       <div class="hero-foot">
-        <span class="hero-rating" aria-label="Google 評分 5.0 星，130 則評論">★5.0 · Google</span>
+        <span class="hero-rating">高雄苓雅 · PPF犀牛皮／陶瓷鍍膜／改色包膜／客製彩貼 · ★5.0（Google地圖130則，2026-12-25擷取）</span>
       </div>
     </div>
   </section>
@@ -1234,10 +1234,10 @@ body{font-size:16px}
       <div class="sec-head">
         <div>
           <span class="kicker"><span class="kicker-num">02／06</span>CLAY REVEAL</span>
-          <h2 class="sec-h">從白黏土形體，刷出真實漆光</h2>
+          <h2 class="sec-h">透鏡檢視：白黏土與漆面對照</h2>
           <div class="act2-intro">
             <p class="act2-services">PPF 犀牛皮 · 陶瓷鍍膜 · 改色包膜 · 客製彩貼</p>
-            <p class="sec-p">以光線讀懂漆面微米肌理，為每一台車訂製專屬反射率。移動滑鼠或以指尖滑動畫面，將造型白黏土層層刷除，感受極鍍手工整平與鏡面封存後的深邃光澤。</p>
+            <p class="sec-p">示意對照，非實際施工檢測。移動滑鼠或以指尖滑動畫面，移動透鏡對照白黏土形體與漆面示意，僅供視覺參考。</p>
           </div>
         </div>
         <button id="clayToggle" class="btn btn-ghost" type="button">完整顯示真實漆面</button>
@@ -1246,10 +1246,10 @@ body{font-size:16px}
       <div id="clayStage" class="clay-stage" role="region" aria-label="黏土揭露互動畫布">
         <img loading="lazy" decoding="async" class="clay-layer clay-base" src="img/v2_02_clay.webp" width="1200" height="1501" data-asset="v2_02" alt="白黏土素坯車體底層">
         <div class="clay-grain" aria-hidden="true"></div>
-        <img loading="lazy" decoding="async" id="clayReal" class="clay-layer clay-real" src="img/v2_01_car_master.webp" width="1200" height="1501" data-asset="v2_01" alt="刷除黏土後的真實鏡面漆澤">
+        <img loading="lazy" decoding="async" id="clayReal" class="clay-layer clay-real" src="img/v2_01_car_master.webp" width="1200" height="1501" data-asset="v2_01" alt="透鏡內漆面示意">
         <div id="clayReticle" class="clay-reticle" aria-hidden="true"></div>
         <div class="clay-hud">
-          <span class="chip" id="clayHint">滑動或拖曳刷除白黏土</span>
+          <span class="chip" id="clayHint">移動透鏡檢視漆面</span>
           <a class="btn btn-ghost btn-sm" href="tel:+886958860298" target="_blank" rel="noopener">預約漆面檢測</a>
         </div>
       </div>
@@ -1263,8 +1263,8 @@ body{font-size:16px}
       <div class="sec-head">
         <div>
           <span class="kicker"><span class="kicker-num">03／06</span>THREE-LIGHT STUDIO</span>
-          <h2 class="sec-h">三種色溫光棚，檢驗真實折射</h2>
-          <p class="sec-p">在暖夕陽、自然白與藍調夜三種光色間即時切換，結合曲面法線反光與差分滑桿檢視漆面透亮光澤。</p>
+          <h2 class="sec-h">三種光色示意對照</h2>
+          <p class="sec-p">在暖夕陽、自然白與藍調夜三種光色間即時切換，滑桿調整左右對比位置，僅為光影示意。</p>
         </div>
         <span class="chip" id="lightSpec">暖夕陽 · 3200K 琥珀金光</span>
       </div>
@@ -1289,10 +1289,10 @@ body{font-size:16px}
         </div>
         <div class="slider-box">
           <div class="slider-meta">
-            <label for="glossRange">光澤差分與折射深度</label>
+            <label for="glossRange">對比位置（左／右示意）</label>
             <strong id="glossVal">64%</strong>
           </div>
-          <input id="glossRange" type="range" min="15" max="100" value="64" aria-label="光澤差分滑桿">
+          <input id="glossRange" type="range" min="15" max="100" value="64" aria-label="對比位置滑桿">
         </div>
       </div>
     </div>
@@ -1344,7 +1344,7 @@ body{font-size:16px}
               <li>日常太陽紋受溫自動回彈修護</li>
               <li>維持原廠漆面厚度與清澈折射</li>
             </ul>
-            <a class="btn btn-gold" href="tel:+886958860298" target="_blank" rel="noopener">電話詢問施工細節</a>
+            <a class="btn btn-gold" href="tel:+886958860298" target="_blank" rel="noopener">電話詢問 0958-860-298</a>
           </div>
         </aside>
       </div>
@@ -1409,8 +1409,8 @@ body{font-size:16px}
       <div class="sec-head">
         <div>
           <span class="kicker"><span class="kicker-num">06／06</span>ATELIER CONFIGURATOR</span>
-          <h2 class="sec-h">專屬光室選配，一鍵帶入 電話預約</h2>
-          <p class="sec-p">點選六款質感色票與輪圈、白晝／夜色賞車環境，即時合成專屬配置文字，複製後直接開啟 LINE 與技師討論。</p>
+          <h2 class="sec-h">專屬光室選配，配置摘要可複製</h2>
+          <p class="sec-p">點選八款色票與輪圈、白晝／夜色環境，預覽示意並合成配置文字，複製後電話 0958-860-298 與店家討論。</p>
         </div>
       </div>
 
@@ -1429,15 +1429,15 @@ body{font-size:16px}
         <div class="cfg-panel">
           <div>
             <span class="cfg-label">01 選擇車色色票</span>
-            <div class="swatches" role="group" aria-label="六款車色選擇">
-              <button class="sw active" type="button" data-color="#14161A" data-op="0.38" data-cname="槍灰原漆"><i style="background:#14161A"></i>槍灰原漆</button>
-              <button class="sw" type="button" data-color="#C9A96E" data-op="0.76" data-cname="香檳鎏金"><i style="background:#C9A96E"></i>香檳鎏金</button>
-              <button class="sw" type="button" data-color="#DCD5C7" data-op="0.68" data-cname="象牙陶瓷"><i style="background:#DCD5C7"></i>象牙陶瓷</button>
+            <div class="swatches" role="group" aria-label="八款車色選擇">
+              <button class="sw active" type="button" data-color="#14161A" data-op="0.38" data-cname="槍灰原漆" data-img="img/car-color-gunmetal.webp"><i style="background:#14161A"></i>槍灰原漆</button>
+              <button class="sw" type="button" data-color="#C9A96E" data-op="0.76" data-cname="香檳鎏金" data-img="img/car-color-champagne.webp"><i style="background:#C9A96E"></i>香檳鎏金</button>
+              <button class="sw" type="button" data-color="#DCD5C7" data-op="0.68" data-cname="象牙陶瓷" data-img="img/car-color-ivory.webp"><i style="background:#DCD5C7"></i>象牙陶瓷</button>
               <button class="sw" type="button" data-color="#6A7178" data-op="0.72" data-cname="消光鈦灰" data-img="img/car-color-matte-grey.webp"><i style="background:#6A7178"></i>消光鈦灰</button>
               <button class="sw" type="button" data-color="#1F4A36" data-op="0.80" data-cname="英倫深綠" data-img="img/car-color-deep-green.webp"><i style="background:#1F4A36"></i>英倫深綠</button>
               <button class="sw" type="button" data-color="#0A0A0C" data-op="0" data-cname="黑曜黑" data-img="img/car-color-obsidian-black.webp"><i style="background:#0A0A0C"></i>黑曜黑</button>
               <button class="sw" type="button" data-color="#1C1C1E" data-op="0" data-cname="消光黑" data-img="img/car-color-matte-black.webp"><i style="background:#1C1C1E"></i>消光黑</button>
-              <button class="sw" type="button" data-color="#8A2426" data-op="0.78" data-cname="熔岩緋紅"><i style="background:#8A2426"></i>熔岩緋紅</button>
+              <button class="sw" type="button" data-color="#8A2426" data-op="0.78" data-cname="熔岩緋紅" data-img="img/car-color-red.webp"><i style="background:#8A2426"></i>熔岩緋紅</button>
             </div>
           </div>
 
@@ -1445,8 +1445,8 @@ body{font-size:16px}
             <span class="cfg-label">02 輪圈搭配風格</span>
             <div class="seg-group" role="group" aria-label="輪圈風格">
               <button class="seg-btn active" type="button" data-wheel="銀色五輻原廠圈" data-wheel-img="img/v2_01_car_master.webp" data-wheel-filter="none">銀色五輻原廠圈</button>
-              <button class="seg-btn" type="button" data-wheel="香檳拉絲多輻" data-wheel-img="img/v2_06_wheelB.webp" data-wheel-filter="none">香檳拉絲多輻</button>
-              <button class="seg-btn" type="button" data-wheel="鈦灰競技放射" data-wheel-img="img/v2_06_wheelB.webp" data-wheel-filter="contrast(1.06) saturate(.88)">鈦灰競技放射</button>
+              <button class="seg-btn" type="button" data-wheel="香檳拉絲多輻" data-wheel-img="img/car-wheel-bronze.webp" data-wheel-filter="none">香檳拉絲多輻</button>
+              <button class="seg-btn" type="button" data-wheel="鈦灰競技放射" data-wheel-img="img/car-wheel-titanium.webp" data-wheel-filter="none">鈦灰競技放射</button>
             </div>
           </div>
 
@@ -1464,7 +1464,7 @@ body{font-size:16px}
             <div id="cfgSummary" class="cfg-summary"></div>
           </div>
 
-          <button id="cfgGoLine" class="btn btn-gold" type="button">複製配置並開啟 電話預約</button>
+          <button id="cfgGoLine" class="btn btn-gold" type="button">複製配置文字</button>
           <div id="cfgToast" class="toast" role="status" aria-live="polite"></div>
         </div>
       </div>
@@ -1480,11 +1480,11 @@ body{font-size:16px}
     <div class="foot-center">
       <span class="kicker foot-kicker">ATELIER OF LIGHT · 預約制光室</span>
       <h2 class="foot-statement">讓每一道光，都有歸屬</h2>
-      <p class="foot-meta">極鍍車膜車體美容 · ★5.0 · Google（130 則評論）</p>
-      <a class="btn btn-gold foot-cta" href="tel:+886958860298" target="_blank" rel="noopener">電話預約</a>
+      <p class="foot-meta">極鍍車膜車體美容<br>802高雄市苓雅區四維里四海街36之1號<br>電話 <a href="tel:+886958860298">0958-860-298</a> · ★5.0（Google地圖130則評論，2026-12-25擷取）</p>
+      <a class="btn btn-gold foot-cta" href="tel:+886958860298">電話預約 0958-860-298</a>
     </div>
     <p class="disclaimer">
-      【AI 示意與提案聲明】本頁為「極鍍車膜車體美容 v2 光的工藝室」數位視覺概念提案，頁面中光影模擬、車體色票預覽與 v2 視覺素材（v2_01–v2_14）係 AI 示意呈現，實際膜料色澤、折射質感與施工方式均以現場實樣與技師車況評估為準。本頁未列任何報價資訊，詳情請洽官方 LINE。
+      【AI 示意聲明】本頁車圖與色票為 AI 示意，實際膜料色澤與施工以現場實樣與車況評估為準。本頁未列報價，詳情請電話 0958-860-298 詢問。
     </p>
   </div>
 </footer>
@@ -1493,9 +1493,9 @@ body{font-size:16px}
 <div class="m-bar" role="region" aria-label="手機快速預約列">
   <div class="m-bar-info">
     <strong>極鍍車膜車體美容</strong>
-    <span>★5.0 · Google</span>
+    <span>0958-860-298 · ★5.0</span>
   </div>
-  <a class="btn btn-gold btn-sm" href="tel:+886958860298" target="_blank" rel="noopener">電話預約</a>
+  <a class="btn btn-gold btn-sm" href="tel:+886958860298">電話預約 0958-860-298</a>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
@@ -1551,7 +1551,7 @@ window.addEventListener('DOMContentLoaded',function(){
       clayFull=!clayFull;
       clayStage.classList.toggle('is-full',clayFull);
       clayToggle.textContent=clayFull?'重置白黏土檢視':'完整顯示真實漆面';
-      if(clayHint)clayHint.textContent=clayFull?'已完整揭露真實鏡面漆澤':'滑動或拖曳刷除白黏土';
+      if(clayHint)clayHint.textContent=clayFull?'已完整揭露真實鏡面漆澤':'移動透鏡檢視漆面';
     });
   }
 
@@ -1740,7 +1740,7 @@ window.addEventListener('DOMContentLoaded',function(){
     cfgTint.style.opacity=(showEnvPhoto||cfgState.colorImg)?'0':(cfgTint.dataset.op||'0.45');
     cfgColorBadge.textContent='色票：'+cfgState.color;
     cfgWheelBadge.textContent='輪圈：'+cfgState.wheel+' · '+cfgState.env;
-    cfgSummary.textContent='【極鍍車膜車體美容｜專屬光室配置】車色：'+cfgState.color+'｜輪圈風格：'+cfgState.wheel+'｜賞車環境：'+cfgState.env+'｜想透過 電話預約專人評估與施工時段。';
+    cfgSummary.textContent='【極鍍車膜車體美容｜專屬光室配置】車色：'+cfgState.color+'｜輪圈風格：'+cfgState.wheel+'｜賞車環境：'+cfgState.env+'｜想電話預約專人評估與施工時段。';
   }
   document.querySelectorAll('.sw').forEach(sw=>{
     sw.addEventListener('click',()=>{
@@ -1757,7 +1757,7 @@ window.addEventListener('DOMContentLoaded',function(){
     b.addEventListener('click',()=>{
       document.querySelectorAll('[data-wheel]').forEach(x=>x.classList.remove('active'));
       b.classList.add('active');
-      cfgState.wheel=b.dataset.wheel;
+      cfgState.wheel=b.dataset.wheel;cfgState.colorImg='';cfgTint.style.opacity='0';
       cfgState.wheelImg=b.dataset.wheelImg||'img/v2_01_car_master.webp';
       cfgState.wheelFilter=b.dataset.wheelFilter||'none';
       if(cfgState.envKey!=='studio'){
@@ -1786,7 +1786,7 @@ window.addEventListener('DOMContentLoaded',function(){
   if(cfgGoLine){
     cfgGoLine.addEventListener('click',async()=>{
       const text=cfgSummary.textContent;
-      window.open(LINE_URL,'_blank','noopener');
+      /* 不開新分頁:只複製,電話號碼明碼顯示供撥打 */
       let copied=false;
       try{
         if(navigator.clipboard&&navigator.clipboard.writeText){
