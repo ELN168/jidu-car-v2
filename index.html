@@ -7,7 +7,7 @@
 <title>極鍍車膜車體美容｜光的工藝室 v2 提案</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#090A0D;
@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Fixed Watermark */
 .wm{
-  position:fixed;right:14px;top:68px;z-index:90;pointer-events:none;
+  position:fixed;left:14px;bottom:14px;z-index:90;pointer-events:none;
   font-size:11px;letter-spacing:.18em;color:rgba(237,232,223,.52);
   border:1px solid rgba(201,169,110,.32);background:rgba(9,10,13,.62);
   backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px;user-select:none;
@@ -123,7 +123,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   filter:drop-shadow(0 30px 48px rgba(0,0,0,.85)) contrast(1.04);
 }
 .hero-fg-plane{
-  position:absolute;inset:0;z-index:4;pointer-events:none;
+  position:absolute;inset:0 0 -80px 0;z-index:4;pointer-events:none;
   display:flex;align-items:flex-end;justify-content:center;overflow:hidden;
 }
 .hero-fg-plane img{
@@ -152,7 +152,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ACT 2: Clay Reveal (v2_02_clay -> v2_01_car_master) */
 .clay-stage{
   position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
-  background:var(--bg-elev);aspect-ratio:16/9;touch-action:none;cursor:none;user-select:none;
+  background:var(--bg-elev);aspect-ratio:16/9;touch-action:pan-y;cursor:none;user-select:none;
 }
 .clay-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .clay-base{filter:contrast(1.02)}
@@ -163,7 +163,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .clay-real{
   --x:50%;--y:50%;--r:128px;
   clip-path:circle(var(--r) at var(--x) var(--y));
-  transition:clip-path .08s linear;
 }
 .clay-stage.is-full .clay-real{clip-path:circle(150% at 50% 50%);transition:clip-path .7s var(--ease)}
 .clay-reticle{
@@ -179,6 +178,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   pointer-events:none;
 }
 .clay-hud>*{pointer-events:auto}
+.clay-hud a,.clay-hud button{cursor:pointer}
 .chip{
   font-size:12px;letter-spacing:.12em;padding:7px 14px;border-radius:999px;
   background:rgba(9,10,13,.76);border:1px solid var(--line);color:var(--ivory);backdrop-filter:blur(8px);
@@ -223,6 +223,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   position:absolute;top:0;bottom:0;left:var(--split,64%);width:2px;background:var(--gold);
   pointer-events:none;box-shadow:0 0 16px rgba(201,169,110,.8);
 }
+.split-line.flip::after{left:auto;right:10px}
 .split-line::after{
   content:"光澤差分";position:absolute;top:16px;left:10px;white-space:nowrap;
   font-size:11px;letter-spacing:.12em;padding:3px 8px;border-radius:4px;
@@ -234,7 +235,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .seg-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .seg-btn{
-  padding:8px 14px;border-radius:999px;font-size:13px;border:1px solid var(--line);
+  min-height:44px;padding:8px 14px;border-radius:999px;font-size:13px;border:1px solid var(--line);
   color:var(--muted);transition:.25s;
 }
 .seg-btn.active,.seg-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.1)}
@@ -252,10 +253,10 @@ input[type="range"]::-webkit-slider-thumb{
 }
 
 /* ACT 4: Hotspots Focus (Depth-Assisted Blur Switch) + Service Cards */
-.hs-grid{display:grid;grid-template-columns:1.35fr .95fr;gap:24px;align-items:stretch}
+.hs-grid{display:grid;grid-template-columns:1.35fr .95fr;gap:24px;align-items:start}
 .hs-stage{
   position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
-  min-height:340px;background:#0E1015;
+  aspect-ratio:16/9;background:#0E1015;
 }
 .hs-bg,.hs-focus-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .55s var(--ease),transform .65s var(--ease),clip-path .55s var(--ease)}
 .hs-stage.is-focused .hs-bg{filter:blur(6px) brightness(.55);transform:scale(1.03)}
@@ -274,7 +275,7 @@ input[type="range"]::-webkit-slider-thumb{
 .hs-stage.is-focused .hs-depth-glow{opacity:1}
 .pin{
   position:absolute;z-index:5;left:var(--px);top:var(--py);transform:translate(-50%,-50%);
-  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
   background:rgba(9,10,13,.76);border:1.5px solid var(--gold);color:var(--gold);
   font-size:12px;font-weight:700;transition:.3s var(--ease);
 }
@@ -295,7 +296,7 @@ input[type="range"]::-webkit-slider-thumb{
 .hs-card-body{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
 .hs-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .hs-tab{
-  padding:7px 4px;border-radius:8px;font-size:12px;border:1px solid var(--line);
+  min-height:44px;padding:7px 4px;border-radius:8px;font-size:12px;border:1px solid var(--line);
   color:var(--muted);text-align:center;transition:.2s;
 }
 .hs-tab.active{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.1)}
@@ -349,14 +350,14 @@ input[type="range"]::-webkit-slider-thumb{
   aspect-ratio:16/10;background:#0C0E13;
 }
 .cfg-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .45s var(--ease),opacity .35s var(--ease)}
+.cfg-stage.env-photo #cfgImg{object-fit:contain;object-position:center bottom;background:transparent;filter:drop-shadow(0 18px 28px rgba(0,0,0,.75))}
 .cfg-tint{
   position:absolute;inset:0;mix-blend-mode:color;background:#14161A;opacity:.45;
   transition:background .4s var(--ease),opacity .4s var(--ease);pointer-events:none;
 }
 .cfg-stage.use-paintmask .cfg-tint{
-  -webkit-mask-image:url('img/v2_05_paintmask.jpg');
-  mask-image:url('img/v2_05_paintmask.jpg');
-  mask-mode:luminance;
+  -webkit-mask-image:url('img/v2_05_paintmask.webp');
+  mask-image:url('img/v2_05_paintmask.webp');
   -webkit-mask-size:cover;
   mask-size:cover;
   -webkit-mask-position:center;
@@ -379,7 +380,7 @@ input[type="range"]::-webkit-slider-thumb{
 .cfg-label{font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:block}
 .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sw{
-  display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;
+  min-height:44px;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;
   border:1px solid var(--line);font-size:12px;color:var(--ivory);text-align:left;transition:.2s;
 }
 .sw i{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.35)}
@@ -421,9 +422,9 @@ input[type="range"]::-webkit-slider-thumb{
   .nav-links{display:none}
 }
 @media (max-width:768px){
-  body{padding-bottom:72px}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   .m-bar{display:flex}
-  .wm{top:auto;bottom:78px;right:10px;font-size:10px;padding:4px 8px}
+  .wm{left:auto;bottom:calc(70px + env(safe-area-inset-bottom));right:10px;font-size:10px;padding:4px 8px}
   .sec{padding:64px 0}
   .hero{min-height:auto;padding:74px 0 32px;gap:16px}
   .hero-top{gap:10px}
@@ -435,7 +436,6 @@ input[type="range"]::-webkit-slider-thumb{
   .hero-car-plane img{max-height:36vh}
   .hero-fg-plane img{width:112vw;opacity:.82}
   .clay-stage{cursor:pointer}
-  .clay-reticle{width:140px;height:140px}
   .ed-num{font-size:86px;top:-18px}
   .ed-media>img,.ed-media.is-layered .ed-bg-studio{height:100%;transform:none}
   .swatches{grid-template-columns:repeat(2,1fr)}
@@ -471,7 +471,7 @@ input[type="range"]::-webkit-slider-thumb{
   <!-- ==================== ACT 1: HERO 多平面視差標題夾層 (08 + 07 + 09) ==================== -->
   <section id="act1" class="hero">
     <div class="hero-bg-plane" data-parallax="-18">
-      <img src="img/v2_08_studio_cleanplate.jpg" data-asset="v2_08" alt="極鍍車膜車體美容 光的工藝室背景光棚">
+      <img fetchpriority="high" decoding="async" src="img/v2_08_studio_cleanplate.webp" width="1200" height="2133" data-asset="v2_08" alt="極鍍車膜車體美容 光的工藝室背景光棚">
     </div>
 
     <div class="wrap hero-top">
@@ -493,10 +493,10 @@ input[type="range"]::-webkit-slider-thumb{
         <span>光的工藝室</span>
       </div>
       <div class="hero-car-plane" data-parallax="-10">
-        <img class="png-cutout" src="img/v2_07_car_green.png" data-asset="v2_07" data-chroma="green" alt="黑曜車體於光棚中景視差呈現">
+        <img class="png-cutout" fetchpriority="high" decoding="async" src="img/v2_07_car_green.webp" width="959" height="1200" data-asset="v2_07" data-chroma="green" alt="黑曜車體於光棚中景視差呈現">
       </div>
       <div class="hero-fg-plane" data-parallax="-26" aria-hidden="true">
-        <img class="png-cutout" src="img/v2_09_hero_fg_green.png" data-asset="v2_09" data-chroma="green" alt="">
+        <img class="png-cutout" decoding="async" src="img/v2_09_hero_fg_green.webp" width="675" height="1200" data-asset="v2_09" data-chroma="green" alt="">
       </div>
     </div>
 
@@ -519,9 +519,9 @@ input[type="range"]::-webkit-slider-thumb{
       </div>
 
       <div id="clayStage" class="clay-stage" role="region" aria-label="黏土揭露互動畫布">
-        <img class="clay-layer clay-base" src="img/v2_02_clay.jpg" data-asset="v2_02" alt="白黏土素坯車體底層">
+        <img loading="lazy" decoding="async" class="clay-layer clay-base" src="img/v2_02_clay.webp" width="1200" height="1501" data-asset="v2_02" alt="白黏土素坯車體底層">
         <div class="clay-grain" aria-hidden="true"></div>
-        <img id="clayReal" class="clay-layer clay-real" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="刷除黏土後的真實鏡面漆澤">
+        <img loading="lazy" decoding="async" id="clayReal" class="clay-layer clay-real" src="img/v2_01_car_master.webp" width="1200" height="1501" data-asset="v2_01" alt="刷除黏土後的真實鏡面漆澤">
         <div id="clayReticle" class="clay-reticle" aria-hidden="true"></div>
         <div class="clay-hud">
           <span class="chip" id="clayHint">滑動或拖曳刷除白黏土</span>
@@ -543,9 +543,9 @@ input[type="range"]::-webkit-slider-thumb{
         <span class="chip" id="lightSpec">暖夕陽 · 3200K 琥珀金光</span>
       </div>
 
-      <div id="lightStage" class="light-stage" data-light="sunset" data-normal="img/v2_04_normal.jpg">
-        <img class="light-img light-base" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="標準車體漆面基底">
-        <img id="lightGloss" class="light-img light-gloss" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="極鍍光澤與防護差分視圖">
+      <div id="lightStage" class="light-stage" data-light="sunset" data-normal="img/v2_04_normal.webp">
+        <img loading="lazy" decoding="async" class="light-img light-base" src="img/v2_01_car_master.webp" width="1200" height="1501" data-asset="v2_01" alt="標準車體漆面基底">
+        <img loading="lazy" decoding="async" id="lightGloss" class="light-img light-gloss" src="img/v2_01_car_master.webp" width="1200" height="1501" data-asset="v2_01" alt="極鍍光澤與防護差分視圖">
         <canvas id="lightNormalCanvas" class="light-normal-canvas" aria-hidden="true"></canvas>
         <div class="light-overlay" aria-hidden="true"></div>
         <div class="light-beam" aria-hidden="true"></div>
@@ -584,9 +584,9 @@ input[type="range"]::-webkit-slider-thumb{
       </div>
 
       <div class="hs-grid">
-        <div id="hsStage" class="hs-stage is-focused" style="--fx:28%;--fy:58%" data-depth="img/v2_03_depth.jpg">
-          <img class="hs-bg" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="全車熱點檢視背景層">
-          <img class="hs-focus-layer" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="" aria-hidden="true">
+        <div id="hsStage" class="hs-stage is-focused" style="--fx:28%;--fy:58%" data-depth="img/v2_03_depth.webp">
+          <img loading="lazy" decoding="async" class="hs-bg" src="img/v2_01_car_master.webp" width="1200" height="1501" data-asset="v2_01" alt="全車熱點檢視背景層">
+          <img loading="lazy" decoding="async" class="hs-focus-layer" src="img/v2_01_car_master.webp" width="1200" height="1501" data-asset="v2_01" alt="" aria-hidden="true">
           <div class="hs-depth-glow" aria-hidden="true"></div>
 
           <button class="pin active" type="button" style="--px:28%;--py:58%" data-hs="ppf" aria-label="對焦 PPF 犀牛皮">01</button>
@@ -599,10 +599,10 @@ input[type="range"]::-webkit-slider-thumb{
 
         <aside class="hs-card" aria-live="polite">
           <div class="hs-card-media">
-            <img class="active" data-card-img="ppf" src="img/v2_10_ppf_macro.jpg" data-asset="v2_10" alt="PPF 犀牛皮漆面保護膜微距細節">
-            <img data-card-img="ceramic" src="img/v2_12_coating_beading.jpg" data-asset="v2_12" alt="高結晶陶瓷鍍膜疏水水珠光澤">
-            <img data-card-img="wrap" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="全車客製改色包膜光澤質感">
-            <img data-card-img="livery" src="img/v2_14_env_night.jpg" data-asset="v2_14" alt="客製化車身線條與夜色視覺呈現">
+            <img loading="lazy" decoding="async" class="active" data-card-img="ppf" src="img/v2_10_ppf_macro.webp" width="1200" height="1501" data-asset="v2_10" alt="PPF 犀牛皮漆面保護膜微距細節">
+            <img loading="lazy" decoding="async" data-card-img="ceramic" src="img/v2_12_coating_beading.webp" width="1200" height="1501" data-asset="v2_12" alt="高結晶陶瓷鍍膜疏水水珠光澤">
+            <img loading="lazy" decoding="async" data-card-img="wrap" src="img/v2_01_car_master.webp" width="1200" height="1501" data-asset="v2_01" alt="全車客製改色包膜光澤質感">
+            <img loading="lazy" decoding="async" data-card-img="livery" src="img/v2_14_env_night.webp" width="1200" height="1501" data-asset="v2_14" alt="客製化車身線條與夜色視覺呈現">
           </div>
           <div class="hs-card-body">
             <div class="hs-tabs" role="tablist">
@@ -639,7 +639,7 @@ input[type="range"]::-webkit-slider-thumb{
         <article class="ed-row">
           <span class="ed-num" data-parallax="36" aria-hidden="true">01</span>
           <div class="ed-media" data-parallax="-14">
-            <img src="img/v2_10_ppf_macro.jpg" data-asset="v2_10" alt="PPF 犀牛皮光學膜面與微米收邊微距特寫">
+            <img loading="lazy" decoding="async" src="img/v2_10_ppf_macro.webp" width="1200" height="1501" data-asset="v2_10" alt="PPF 犀牛皮光學膜面與微米收邊微距特寫">
           </div>
           <div class="ed-copy">
             <h3>光學級 PPF 微米包覆與隱形收邊</h3>
@@ -651,8 +651,8 @@ input[type="range"]::-webkit-slider-thumb{
         <article class="ed-row rev">
           <span class="ed-num" data-parallax="36" aria-hidden="true">02</span>
           <div class="ed-media is-layered" data-parallax="-12">
-            <img class="ed-bg-studio" src="img/v2_08_studio_cleanplate.jpg" data-asset="v2_08" alt="無塵光室檢驗環境">
-            <img class="ed-polisher-fg png-cutout" src="img/v2_11_polisher_fg_green.png" data-asset="v2_11" data-chroma="green" data-parallax="-20" alt="職人於無影光室進行漆面拋光整平">
+            <img loading="lazy" decoding="async" class="ed-bg-studio" src="img/v2_08_studio_cleanplate.webp" width="1200" height="2133" data-asset="v2_08" alt="無塵光室檢驗環境">
+            <img loading="lazy" decoding="async" class="ed-polisher-fg png-cutout" src="img/v2_11_polisher_fg_green.webp" width="959" height="1200" data-asset="v2_11" data-chroma="green" alt="職人於無影光室進行漆面拋光整平">
           </div>
           <div class="ed-copy">
             <h3>多角度無影光室職人拋光除紋</h3>
@@ -664,7 +664,7 @@ input[type="range"]::-webkit-slider-thumb{
         <article class="ed-row">
           <span class="ed-num" data-parallax="36" aria-hidden="true">03</span>
           <div class="ed-media" data-parallax="-14">
-            <img src="img/v2_12_coating_beading.jpg" data-asset="v2_12" alt="高結晶陶瓷鍍膜飽滿疏水水珠微距特寫">
+            <img loading="lazy" decoding="async" src="img/v2_12_coating_beading.webp" width="1200" height="1501" data-asset="v2_12" alt="高結晶陶瓷鍍膜飽滿疏水水珠微距特寫">
           </div>
           <div class="ed-copy">
             <h3>極致疏水結晶與 5.0 星口碑承諾</h3>
@@ -689,7 +689,7 @@ input[type="range"]::-webkit-slider-thumb{
 
       <div class="cfg-grid">
         <div id="cfgStage" class="cfg-stage use-paintmask" data-env="studio">
-          <img id="cfgImg" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="專屬選配車色與環境模擬預覽">
+          <img loading="lazy" decoding="async" id="cfgImg" src="img/v2_01_car_master.webp" width="1200" height="1501" data-asset="v2_01" alt="專屬選配車色與環境模擬預覽">
           <div id="cfgTint" class="cfg-tint" aria-hidden="true"></div>
           <div class="cfg-env" aria-hidden="true"></div>
           <div class="cfg-badges">
@@ -714,9 +714,9 @@ input[type="range"]::-webkit-slider-thumb{
           <div>
             <span class="cfg-label">02 輪圈搭配風格</span>
             <div class="seg-group" role="group" aria-label="輪圈風格">
-              <button class="seg-btn active" type="button" data-wheel="鍛造黑曜五幅" data-wheel-img="img/v2_01_car_master.jpg" data-wheel-filter="none">鍛造黑曜五幅</button>
-              <button class="seg-btn" type="button" data-wheel="香檳拉絲多幅" data-wheel-img="img/v2_06_wheelB.jpg" data-wheel-filter="none">香檳拉絲多幅</button>
-              <button class="seg-btn" type="button" data-wheel="鈦灰競技放射" data-wheel-img="img/v2_06_wheelB.jpg" data-wheel-filter="contrast(1.06) saturate(.88)">鈦灰競技放射</button>
+              <button class="seg-btn active" type="button" data-wheel="鍛造黑曜五幅" data-wheel-img="img/v2_01_car_master.webp" data-wheel-filter="none">鍛造黑曜五幅</button>
+              <button class="seg-btn" type="button" data-wheel="香檳拉絲多幅" data-wheel-img="img/v2_06_wheelB.webp" data-wheel-filter="none">香檳拉絲多幅</button>
+              <button class="seg-btn" type="button" data-wheel="鈦灰競技放射" data-wheel-img="img/v2_06_wheelB.webp" data-wheel-filter="contrast(1.06) saturate(.88)">鈦灰競技放射</button>
             </div>
           </div>
 
@@ -724,8 +724,8 @@ input[type="range"]::-webkit-slider-thumb{
             <span class="cfg-label">03 預覽光線環境</span>
             <div class="seg-group" role="group" aria-label="賞車環境">
               <button class="seg-btn active" type="button" data-env-btn="studio" data-ename="暗室光棚" data-env-img="">暗室光棚</button>
-              <button class="seg-btn" type="button" data-env-btn="day" data-ename="白晝日光" data-env-img="img/v2_13_env_day.jpg">白晝日光</button>
-              <button class="seg-btn" type="button" data-env-btn="night" data-ename="都會夜色" data-env-img="img/v2_14_env_night.jpg">都會夜色</button>
+              <button class="seg-btn" type="button" data-env-btn="day" data-ename="白晝日光" data-env-img="img/v2_13_env_day.webp">白晝日光</button>
+              <button class="seg-btn" type="button" data-env-btn="night" data-ename="都會夜色" data-env-img="img/v2_14_env_night.webp">都會夜色</button>
             </div>
           </div>
 
@@ -776,52 +776,7 @@ window.addEventListener('DOMContentLoaded',function(){
   const isTouch=('ontouchstart' in window)||navigator.maxTouchPoints>0||window.matchMedia('(pointer: coarse)').matches;
   const isMobile=window.matchMedia('(max-width: 768px)').matches;
 
-  /* --- Auto Chroma-Key Safeguard for *_green.png (no-op if PNG already transparent) --- */
-  function processGreenCutout(img){
-    if(!img||img.dataset.chromaDone==='1'||!img.naturalWidth)return;
-    try{
-      const maxDim=isMobile?960:1600;
-      const scale=Math.min(1,maxDim/Math.max(img.naturalWidth,img.naturalHeight));
-      const w=Math.max(1,Math.round(img.naturalWidth*scale));
-      const h=Math.max(1,Math.round(img.naturalHeight*scale));
-      const c=document.createElement('canvas');
-      c.width=w;c.height=h;
-      const ctx=c.getContext('2d',{willReadFrequently:true});
-      ctx.drawImage(img,0,0,w,h);
-      const id=ctx.getImageData(0,0,w,h);
-      const d=id.data;
-      const pts=[[4,4],[w-5,4],[4,h-5],[w-5,h-5]];
-      let greenCorners=0;
-      for(const [px,py] of pts){
-        const i=(Math.max(0,py)*w+Math.max(0,px))*4;
-        const r=d[i],g=d[i+1],b=d[i+2],a=d[i+3];
-        if(a>235&&g>110&&g>r*1.28&&g>b*1.28)greenCorners++;
-      }
-      if(greenCorners<2){img.dataset.chromaDone='1';return;}
-      for(let i=0;i<d.length;i+=4){
-        const r=d[i],g=d[i+1],b=d[i+2],a=d[i+3];
-        if(a===0)continue;
-        const maxRB=r>b?r:b;
-        const excess=g-maxRB;
-        if(g>95&&excess>28){
-          const k=Math.min(1,(excess-28)/42);
-          d[i+3]=Math.round(a*(1-k));
-          if(d[i+3]>0&&g>maxRB)d[i+1]=Math.round(maxRB+(g-maxRB)*(1-k*0.85));
-        }else if(excess>12&&g>80){
-          d[i+1]=Math.round(maxRB+(excess-12)*0.45);
-        }
-      }
-      ctx.putImageData(id,0,0);
-      img.dataset.chromaDone='1';
-      img.src=c.toDataURL('image/png');
-    }catch(e){
-      img.dataset.chromaDone='1';
-    }
-  }
-  document.querySelectorAll('img[data-chroma="green"]').forEach(img=>{
-    if(img.complete&&img.naturalWidth){processGreenCutout(img);}
-    else{img.addEventListener('load',()=>processGreenCutout(img),{once:true});}
-  });
+  /* 去背已預處理為透明 WebP，不再於前端逐像素運算 */
 
   /* --- Act 2: Clay Reveal --- */
   const clayStage=document.getElementById('clayStage');
@@ -873,7 +828,12 @@ window.addEventListener('DOMContentLoaded',function(){
   };
   let normalCache=null;
 
+  let normalRaf=0;
   function renderNormalLight(){
+    if(normalRaf)return;
+    normalRaf=requestAnimationFrame(()=>{normalRaf=0;renderNormalLightNow();});
+  }
+  function renderNormalLightNow(){
     if(!normalCache||!lightNormalCanvas)return;
     const {w,h,data}=normalCache;
     const mode=lightStage.dataset.light||'sunset';
@@ -905,7 +865,7 @@ window.addEventListener('DOMContentLoaded',function(){
     const nImg=new Image();
     nImg.onload=function(){
       try{
-        const w=Math.min(480,nImg.naturalWidth);
+        const w=Math.min(320,nImg.naturalWidth);
         const h=Math.max(1,Math.round(nImg.naturalHeight*(w/nImg.naturalWidth)));
         lightNormalCanvas.width=w;
         lightNormalCanvas.height=h;
@@ -934,6 +894,7 @@ window.addEventListener('DOMContentLoaded',function(){
     lightGloss.style.setProperty('--split',pct+'%');
     if(lightNormalCanvas)lightNormalCanvas.style.setProperty('--split',pct+'%');
     splitLine.style.setProperty('--split',pct+'%');
+    splitLine.classList.toggle('flip',pct>75);
     const ratio=pct/100;
     lightGloss.style.setProperty('--g-con',(0.98+ratio*0.32).toFixed(2));
     lightGloss.style.setProperty('--g-bri',(0.94+ratio*0.18).toFixed(2));
@@ -1013,20 +974,27 @@ window.addEventListener('DOMContentLoaded',function(){
   const cfgState={
     color:'黑曜原漆',
     wheel:'鍛造黑曜五幅',
-    wheelImg:'img/v2_01_car_master.jpg',
+    wheelImg:'img/v2_01_car_master.webp',
     wheelFilter:'none',
     envKey:'studio',
     env:'暗室光棚',
     envImg:''
   };
+  const cfgEnvImg=document.getElementById('cfgEnvImg');
   function renderCfg(){
     const showEnvPhoto=cfgState.envKey!=='studio'&&cfgState.envImg;
-    const targetSrc=showEnvPhoto?cfgState.envImg:cfgState.wheelImg;
+    const targetSrc=showEnvPhoto?'img/v2_07_car_green.webp':cfgState.wheelImg;
     if(cfgImg.getAttribute('src')!==targetSrc){
       cfgImg.setAttribute('src',targetSrc);
     }
-    cfgImg.style.filter=showEnvPhoto?'none':cfgState.wheelFilter;
+    if(cfgEnvImg){
+      cfgEnvImg.style.display=showEnvPhoto?'block':'none';
+      if(showEnvPhoto&&cfgEnvImg.getAttribute('src')!==cfgState.envImg)cfgEnvImg.setAttribute('src',cfgState.envImg);
+    }
+    cfgStage.classList.toggle('env-photo',!!showEnvPhoto);
+    cfgImg.style.filter=showEnvPhoto?'':cfgState.wheelFilter;
     cfgStage.classList.toggle('use-paintmask',!showEnvPhoto);
+    cfgTint.style.opacity=showEnvPhoto?'0':(cfgTint.dataset.op||'0.45');
     cfgColorBadge.textContent='色票：'+cfgState.color;
     cfgWheelBadge.textContent='輪圈：'+cfgState.wheel+' · '+cfgState.env;
     cfgSummary.textContent='【極鍍車膜車體美容｜專屬光室配置】車色：'+cfgState.color+'｜輪圈風格：'+cfgState.wheel+'｜賞車環境：'+cfgState.env+'｜想透過 LINE 預約專人評估與施工時段。';
@@ -1036,7 +1004,8 @@ window.addEventListener('DOMContentLoaded',function(){
       document.querySelectorAll('.sw').forEach(x=>x.classList.remove('active'));
       sw.classList.add('active');
       cfgTint.style.background=sw.dataset.color;
-      cfgTint.style.opacity=sw.dataset.op||'0.72';
+      cfgTint.dataset.op=sw.dataset.op||'0.72';
+      cfgTint.style.opacity=cfgTint.dataset.op;
       cfgState.color=sw.dataset.cname;
       renderCfg();
     });
@@ -1046,7 +1015,7 @@ window.addEventListener('DOMContentLoaded',function(){
       document.querySelectorAll('[data-wheel]').forEach(x=>x.classList.remove('active'));
       b.classList.add('active');
       cfgState.wheel=b.dataset.wheel;
-      cfgState.wheelImg=b.dataset.wheelImg||'img/v2_01_car_master.jpg';
+      cfgState.wheelImg=b.dataset.wheelImg||'img/v2_01_car_master.webp';
       cfgState.wheelFilter=b.dataset.wheelFilter||'none';
       if(cfgState.envKey!=='studio'){
         cfgState.envKey='studio';
@@ -1074,6 +1043,7 @@ window.addEventListener('DOMContentLoaded',function(){
   if(cfgGoLine){
     cfgGoLine.addEventListener('click',async()=>{
       const text=cfgSummary.textContent;
+      window.open(LINE_URL,'_blank','noopener');
       let copied=false;
       try{
         if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -1090,17 +1060,17 @@ window.addEventListener('DOMContentLoaded',function(){
           document.body.removeChild(ta);
         }catch(e){}
       }
-      cfgToast.textContent=copied?'已複製配置文字，正為您開啟 LINE 官方帳號…':'正為您開啟 LINE 官方帳號，可直接貼上配置討論…';
-      window.open(LINE_URL,'_blank','noopener');
+      cfgToast.textContent=copied?'已複製配置文字，LINE 已開啟，貼上即可討論…':'LINE 已開啟，可直接貼上配置討論…';
     });
   }
 
   /* --- Graceful GSAP + ScrollTrigger + Lenis (Mobile 390 Speed Reduction & Safe Fallback) --- */
-  window.addEventListener('load',function(){
+  (function(){
     if(reduceMotion)return;
     try{
       let lenis=null;
       if(!isTouch&&!isMobile&&typeof Lenis!=='undefined'){
+        document.documentElement.style.scrollBehavior='auto';
         lenis=new Lenis({duration:1.1,smoothWheel:true});
         function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
         requestAnimationFrame(raf);
@@ -1130,7 +1100,7 @@ window.addEventListener('DOMContentLoaded',function(){
     }catch(err){
       /* CDN 載入失敗時靜默降級，全站原生互動維持可用 */
     }
-  });
+  })();
 });
 </script>
 </body>
