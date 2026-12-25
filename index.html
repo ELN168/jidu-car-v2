@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>極鍍車膜車體美容｜光的工藝室 v2 提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090A0D;
+  --bg-elev:#111318;
+  --bg-card:#15181F;
+  --gold:#C9A96E;
+  --gold-hi:#E4CB96;
+  --gold-dim:rgba(201,169,110,.26);
+  --ivory:#EDE8DF;
+  --muted:#9E978B;
+  --line:rgba(237,232,223,.12);
+  --serif:"Cormorant Garamond","Noto Serif TC",Georgia,serif;
+  --sans:"Noto Sans TC",-apple-system,BlinkMacSystemFont,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ivory);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ivory);overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:0}
+img{display:block;max-width:100%;height:auto;background:#14171D}
+img.png-cutout{background:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+
+/* Fixed Watermark */
+.wm{
+  position:fixed;right:14px;top:68px;z-index:90;pointer-events:none;
+  font-size:11px;letter-spacing:.18em;color:rgba(237,232,223,.52);
+  border:1px solid rgba(201,169,110,.32);background:rgba(9,10,13,.62);
+  backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px;user-select:none;
+}
+
+/* Header */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:80;height:60px;
+  display:flex;align-items:center;background:rgba(9,10,13,.76);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{
+  width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;
+  display:grid;place-items:center;font-family:var(--serif);color:var(--gold);font-size:14px;flex:none;
+}
+.brand-name{font-family:var(--serif);font-size:16px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-links{display:flex;gap:22px;font-size:13px;color:var(--muted)}
+.nav-links a:hover{color:var(--gold)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 22px;border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.06em;
+  transition:transform .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease);
+  white-space:nowrap;
+}
+.btn-gold{background:var(--gold);color:#090A0D}
+.btn-gold:hover{background:var(--gold-hi);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--gold-dim);color:var(--ivory);background:rgba(9,10,13,.55)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-sm{padding:8px 16px;font-size:13px}
+
+/* Shared Section Header */
+.sec{padding:96px 0;position:relative;border-top:1px solid var(--line)}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;
+}
+.kicker::before{content:"";width:28px;height:1px;background:var(--gold)}
+.sec-h{font-family:var(--serif);font-size:clamp(28px,4.2vw,48px);line-height:1.18;font-weight:600;letter-spacing:.04em}
+.sec-p{color:var(--muted);max-width:56ch;margin-top:14px;font-size:15px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:40px}
+
+/* ACT 1: HERO Multi-Plane Parallax Sandwich (08 studio + giant title + 07 car + 09 fg) */
+.hero{
+  position:relative;min-height:100svh;padding:86px 0 44px;
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  background:radial-gradient(ellipse 70% 42% at 50% 0%,rgba(201,169,110,.16),transparent 65%),var(--bg);
+}
+.hero-bg-plane{
+  position:absolute;inset:-6% 0;z-index:1;overflow:hidden;pointer-events:none;
+}
+.hero-bg-plane img{
+  width:100%;height:100%;object-fit:cover;object-position:center 54%;
+  opacity:.72;filter:brightness(.76) contrast(1.08);
+  transform:scale(1.04);
+}
+.hero-bg-plane::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(9,10,13,.82) 0%,rgba(9,10,13,.16) 44%,rgba(9,10,13,.94) 95%);
+}
+.hero-sandwich{
+  position:relative;z-index:2;flex:1;display:grid;place-items:center;
+  min-height:clamp(360px,58vh,600px);margin-top:4px;
+}
+.hero-giant{
+  position:absolute;z-index:2;top:11%;left:50%;transform:translateX(-50%);
+  text-align:center;width:100%;pointer-events:none;user-select:none;
+}
+.hero-giant span{
+  display:block;font-family:var(--serif);font-size:clamp(42px,10.5vw,136px);
+  line-height:.94;letter-spacing:.12em;font-weight:600;
+  color:rgba(237,232,223,.88);text-shadow:0 12px 44px rgba(9,10,13,.88);
+}
+.hero-giant small{
+  display:block;font-family:var(--serif);font-style:italic;letter-spacing:.34em;
+  font-size:clamp(11px,1.5vw,16px);color:var(--gold);margin-bottom:10px;
+}
+.hero-car-plane{
+  position:relative;z-index:3;width:min(980px,96vw);margin-top:clamp(56px,9vh,118px);
+  pointer-events:none;display:flex;justify-content:center;align-items:flex-end;
+}
+.hero-car-plane img{
+  width:100%;max-height:58vh;object-fit:contain;object-position:center bottom;
+  background:transparent;
+  filter:drop-shadow(0 30px 48px rgba(0,0,0,.85)) contrast(1.04);
+}
+.hero-fg-plane{
+  position:absolute;inset:0;z-index:4;pointer-events:none;
+  display:flex;align-items:flex-end;justify-content:center;overflow:hidden;
+}
+.hero-fg-plane img{
+  width:min(1260px,106vw);max-width:none;height:100%;object-fit:cover;object-position:center bottom;
+  background:transparent;opacity:.92;
+  filter:drop-shadow(0 16px 36px rgba(0,0,0,.8));
+}
+.hero-top{
+  position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:14px;
+}
+.hero-id h1{font-family:var(--serif);font-size:clamp(22px,3vw,34px);letter-spacing:.08em;font-weight:600}
+.rating-pill{
+  display:inline-flex;align-items:center;gap:8px;margin-top:6px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--gold-dim);
+  background:rgba(17,19,24,.82);font-size:13px;color:var(--ivory);
+}
+.rating-pill b{color:var(--gold);letter-spacing:.04em}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hero-foot{
+  position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:14px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--muted);
+}
+
+/* ACT 2: Clay Reveal (v2_02_clay -> v2_01_car_master) */
+.clay-stage{
+  position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  background:var(--bg-elev);aspect-ratio:16/9;touch-action:none;cursor:none;user-select:none;
+}
+.clay-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clay-base{filter:contrast(1.02)}
+.clay-grain{
+  position:absolute;inset:0;pointer-events:none;opacity:.08;
+  background:repeating-radial-gradient(circle at 20% 30%,rgba(255,255,255,.3) 0 1px,transparent 1px 4px);
+}
+.clay-real{
+  --x:50%;--y:50%;--r:128px;
+  clip-path:circle(var(--r) at var(--x) var(--y));
+  transition:clip-path .08s linear;
+}
+.clay-stage.is-full .clay-real{clip-path:circle(150% at 50% 50%);transition:clip-path .7s var(--ease)}
+.clay-reticle{
+  position:absolute;left:var(--x,50%);top:var(--y,50%);width:calc(var(--r,128px)*2);height:calc(var(--r,128px)*2);
+  transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(201,169,110,.82);
+  box-shadow:0 0 28px rgba(201,169,110,.28),inset 0 0 24px rgba(201,169,110,.16);
+  pointer-events:none;transition:opacity .3s;
+}
+.clay-stage.is-full .clay-reticle{opacity:0}
+.clay-hud{
+  position:absolute;left:16px;right:16px;bottom:16px;z-index:5;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  pointer-events:none;
+}
+.clay-hud>*{pointer-events:auto}
+.chip{
+  font-size:12px;letter-spacing:.12em;padding:7px 14px;border-radius:999px;
+  background:rgba(9,10,13,.76);border:1px solid var(--line);color:var(--ivory);backdrop-filter:blur(8px);
+}
+
+/* ACT 3: Three Light Studio + Normal-Assisted Specular + Gloss Diff Slider */
+.light-stage{
+  position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  aspect-ratio:16/9;background:#0D0F14;
+}
+.light-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.light-base{filter:brightness(.78) contrast(.92) saturate(.82)}
+.light-gloss{
+  --split:64%;
+  clip-path:inset(0 calc(100% - var(--split)) 0 0);
+  filter:contrast(var(--g-con,1.18)) brightness(var(--g-bri,1.06)) saturate(var(--g-sat,1.14));
+}
+.light-normal-canvas{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  mix-blend-mode:soft-light;opacity:.52;
+  clip-path:inset(0 calc(100% - var(--split,64%)) 0 0);
+}
+.light-overlay{
+  position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;transition:background .5s var(--ease),opacity .5s;
+}
+.light-stage[data-light="sunset"] .light-overlay{
+  background:linear-gradient(125deg,rgba(222,144,72,.78) 0%,rgba(201,169,110,.45) 55%,rgba(120,62,24,.35) 100%);
+}
+.light-stage[data-light="daylight"] .light-overlay{
+  background:linear-gradient(180deg,rgba(246,243,236,.52) 0%,rgba(237,232,223,.18) 65%,rgba(255,255,255,.06) 100%);
+}
+.light-stage[data-light="night"] .light-overlay{
+  background:linear-gradient(135deg,rgba(56,96,122,.72) 0%,rgba(24,48,66,.54) 55%,rgba(12,22,32,.65) 100%);
+}
+.light-beam{
+  position:absolute;inset:0;pointer-events:none;transition:background .5s;
+}
+.light-stage[data-light="sunset"] .light-beam{background:radial-gradient(ellipse 65% 28% at 50% 0%,rgba(235,168,94,.28),transparent 70%)}
+.light-stage[data-light="daylight"] .light-beam{background:radial-gradient(ellipse 70% 24% at 50% 0%,rgba(237,232,223,.24),transparent 70%)}
+.light-stage[data-light="night"] .light-beam{background:radial-gradient(ellipse 65% 28% at 50% 0%,rgba(86,136,168,.24),transparent 70%)}
+.split-line{
+  position:absolute;top:0;bottom:0;left:var(--split,64%);width:2px;background:var(--gold);
+  pointer-events:none;box-shadow:0 0 16px rgba(201,169,110,.8);
+}
+.split-line::after{
+  content:"光澤差分";position:absolute;top:16px;left:10px;white-space:nowrap;
+  font-size:11px;letter-spacing:.12em;padding:3px 8px;border-radius:4px;
+  background:rgba(9,10,13,.8);color:var(--gold);border:1px solid var(--gold-dim);
+}
+.light-bar{
+  margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  background:var(--bg-card);border:1px solid var(--line);border-radius:14px;padding:18px;
+}
+.seg-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg-btn{
+  padding:8px 14px;border-radius:999px;font-size:13px;border:1px solid var(--line);
+  color:var(--muted);transition:.25s;
+}
+.seg-btn.active,.seg-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.1)}
+.slider-box{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.slider-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.slider-meta strong{color:var(--gold)}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;
+  background:rgba(237,232,223,.2);outline:none;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--gold);border:2px solid #090A0D;cursor:pointer;
+  box-shadow:0 0 12px rgba(201,169,110,.6);
+}
+
+/* ACT 4: Hotspots Focus (Depth-Assisted Blur Switch) + Service Cards */
+.hs-grid{display:grid;grid-template-columns:1.35fr .95fr;gap:24px;align-items:stretch}
+.hs-stage{
+  position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  min-height:340px;background:#0E1015;
+}
+.hs-bg,.hs-focus-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .55s var(--ease),transform .65s var(--ease),clip-path .55s var(--ease)}
+.hs-stage.is-focused .hs-bg{filter:blur(6px) brightness(.55);transform:scale(1.03)}
+.hs-focus-layer{
+  opacity:0;pointer-events:none;
+  clip-path:circle(0% at var(--fx,50%) var(--fy,50%));
+}
+.hs-stage.is-focused .hs-focus-layer{
+  opacity:1;transform:scale(1.03);
+  clip-path:circle(24% at var(--fx,50%) var(--fy,50%));
+}
+.hs-depth-glow{
+  position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s var(--ease);
+  background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),rgba(201,169,110,.16) 0%,transparent 30%);
+}
+.hs-stage.is-focused .hs-depth-glow{opacity:1}
+.pin{
+  position:absolute;z-index:5;left:var(--px);top:var(--py);transform:translate(-50%,-50%);
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(9,10,13,.76);border:1.5px solid var(--gold);color:var(--gold);
+  font-size:12px;font-weight:700;transition:.3s var(--ease);
+}
+.pin::before{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:1px solid rgba(201,169,110,.5);animation:pulse 2.2s infinite;
+}
+.pin.active{background:var(--gold);color:#090A0D;transform:translate(-50%,-50%) scale(1.12)}
+@keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+.hs-reset{position:absolute;left:14px;bottom:14px;z-index:6}
+.hs-card{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:18px;
+  overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
+}
+.hs-card-media{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line)}
+.hs-card-media img{width:100%;height:100%;object-fit:cover;display:none}
+.hs-card-media img.active{display:block}
+.hs-card-body{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.hs-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hs-tab{
+  padding:7px 4px;border-radius:8px;font-size:12px;border:1px solid var(--line);
+  color:var(--muted);text-align:center;transition:.2s;
+}
+.hs-tab.active{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.1)}
+.hs-title{font-family:var(--serif);font-size:24px;color:var(--ivory)}
+.hs-desc{font-size:14px;color:var(--muted)}
+.hs-list{list-style:none;display:grid;gap:6px;font-size:13px;color:var(--ivory)}
+.hs-list li::before{content:"◇ ";color:var(--gold)}
+
+/* ACT 5: Editorial Parallax Big Numbers Sandwich (10 / 11 / 12) */
+.ed-stack{display:grid;gap:68px}
+.ed-row{
+  position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;
+}
+.ed-row.rev{grid-template-columns:.9fr 1.1fr}
+.ed-row.rev .ed-media{order:2}
+.ed-num{
+  position:absolute;z-index:1;font-family:var(--serif);font-weight:600;
+  font-size:clamp(96px,16vw,210px);line-height:.85;color:rgba(201,169,110,.16);
+  top:-28px;left:-10px;pointer-events:none;user-select:none;
+}
+.ed-row.rev .ed-num{left:auto;right:-10px}
+.ed-media{
+  position:relative;z-index:2;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  aspect-ratio:4/3;background:var(--bg-elev);
+}
+.ed-media>img{width:100%;height:114%;object-fit:cover;transform:translateY(-7%)}
+.ed-media.is-layered{
+  background:radial-gradient(ellipse 75% 55% at 50% 20%,rgba(201,169,110,.18),transparent 70%),#0C0E13;
+}
+.ed-media.is-layered .ed-bg-studio{
+  position:absolute;inset:0;width:100%;height:114%;object-fit:cover;
+  opacity:.52;filter:brightness(.68) contrast(1.08);transform:translateY(-7%);
+}
+.ed-media.is-layered .ed-polisher-fg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+  z-index:3;background:transparent;transform:none;
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.8));
+}
+.ed-copy{position:relative;z-index:3;padding:12px 0}
+.ed-copy h3{font-family:var(--serif);font-size:clamp(22px,2.8vw,34px);margin-bottom:12px}
+.ed-copy p{color:var(--muted);font-size:15px}
+.ed-quote{
+  margin-top:20px;padding:14px 16px;border-left:2px solid var(--gold);
+  background:rgba(201,169,110,.06);font-size:13px;color:var(--ivory);
+}
+
+/* ACT 6: Configurator (01 / 06 / 13 / 14 + 05 paintmask) */
+.cfg-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:24px;align-items:start}
+.cfg-stage{
+  position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  aspect-ratio:16/10;background:#0C0E13;
+}
+.cfg-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .45s var(--ease),opacity .35s var(--ease)}
+.cfg-tint{
+  position:absolute;inset:0;mix-blend-mode:color;background:#14161A;opacity:.45;
+  transition:background .4s var(--ease),opacity .4s var(--ease);pointer-events:none;
+}
+.cfg-stage.use-paintmask .cfg-tint{
+  -webkit-mask-image:url('img/v2_05_paintmask.jpg');
+  mask-image:url('img/v2_05_paintmask.jpg');
+  mask-mode:luminance;
+  -webkit-mask-size:cover;
+  mask-size:cover;
+  -webkit-mask-position:center;
+  mask-position:center;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+}
+.cfg-env{position:absolute;inset:0;pointer-events:none;transition:background .45s var(--ease)}
+.cfg-stage[data-env="studio"] .cfg-env{background:radial-gradient(ellipse 75% 32% at 50% 0%,rgba(237,232,223,.18),transparent 70%)}
+.cfg-stage[data-env="day"] .cfg-env{background:linear-gradient(180deg,rgba(246,238,224,.14),transparent 52%,rgba(9,10,13,.22))}
+.cfg-stage[data-env="night"] .cfg-env{background:linear-gradient(120deg,rgba(201,169,110,.14),transparent 45%,rgba(34,62,84,.24))}
+.cfg-badges{
+  position:absolute;left:14px;right:14px;bottom:14px;z-index:4;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;
+}
+.cfg-panel{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:18px;
+  padding:22px;display:grid;gap:18px;
+}
+.cfg-label{font-size:12px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:block}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sw{
+  display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;
+  border:1px solid var(--line);font-size:12px;color:var(--ivory);text-align:left;transition:.2s;
+}
+.sw i{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.35)}
+.sw.active,.sw:hover{border-color:var(--gold);background:rgba(201,169,110,.1)}
+.cfg-summary{
+  padding:12px 14px;border-radius:10px;background:#0B0D11;border:1px dashed var(--gold-dim);
+  font-size:13px;color:var(--ivory);line-height:1.6;word-break:break-word;
+}
+.toast{
+  font-size:12px;color:var(--gold);min-height:18px;letter-spacing:.04em;
+}
+
+/* Footer */
+.foot{
+  border-top:1px solid var(--line);padding:46px 0 64px;background:#07080B;
+  font-size:13px;color:var(--muted);
+}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-start}
+.disclaimer{
+  margin-top:20px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:12px;color:#847E73;line-height:1.7;
+}
+
+/* Mobile Sticky Bottom Bar */
+.m-bar{
+  display:none;position:fixed;inset:auto 0 0 0;z-index:85;
+  background:rgba(9,10,13,.92);backdrop-filter:blur(12px);
+  border-top:1px solid var(--gold-dim);padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  align-items:center;justify-content:space-between;gap:10px;
+}
+.m-bar-info{font-size:12px;line-height:1.35;min-width:0}
+.m-bar-info strong{display:block;color:var(--ivory);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-bar-info span{color:var(--gold)}
+
+/* Mobile 390 & Tablet */
+@media (max-width:900px){
+  .hs-grid,.cfg-grid,.ed-row,.ed-row.rev,.light-bar{grid-template-columns:1fr}
+  .ed-row.rev .ed-media{order:0}
+  .nav-links{display:none}
+}
+@media (max-width:768px){
+  body{padding-bottom:72px}
+  .m-bar{display:flex}
+  .wm{top:auto;bottom:78px;right:10px;font-size:10px;padding:4px 8px}
+  .sec{padding:64px 0}
+  .hero{min-height:auto;padding:74px 0 32px;gap:16px}
+  .hero-top{gap:10px}
+  .hero-actions .btn{padding:9px 15px;font-size:13px}
+  .hero-sandwich{min-height:260px;margin-top:4px}
+  .hero-giant{top:4%}
+  .hero-giant span{font-size:clamp(34px,11.5vw,52px)}
+  .hero-car-plane{margin-top:44px;width:100%}
+  .hero-car-plane img{max-height:36vh}
+  .hero-fg-plane img{width:112vw;opacity:.82}
+  .clay-stage{cursor:pointer}
+  .clay-reticle{width:140px;height:140px}
+  .ed-num{font-size:86px;top:-18px}
+  .ed-media>img,.ed-media.is-layered .ed-bg-studio{height:100%;transform:none}
+  .swatches{grid-template-columns:repeat(2,1fr)}
+  .hs-stage{min-height:240px;aspect-ratio:16/10}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true">極鍍v2提案·AI示意</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#act1" class="brand">
+      <span class="brand-mark">極</span>
+      <span class="brand-name">極鍍車膜車體美容</span>
+    </a>
+    <nav class="nav-links" aria-label="章節導覽">
+      <a href="#act2">黏土揭露</a>
+      <a href="#act3">三光調校</a>
+      <a href="#act4">熱點對焦</a>
+      <a href="#act5">工藝視差</a>
+      <a href="#act6">專屬選配</a>
+    </nav>
+    <a class="btn btn-gold btn-sm" href="https://lin.ee/ZqJf1s1" target="_blank" rel="noopener">LINE 預約光室</a>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== ACT 1: HERO 多平面視差標題夾層 (08 + 07 + 09) ==================== -->
+  <section id="act1" class="hero">
+    <div class="hero-bg-plane" data-parallax="-18">
+      <img src="img/v2_08_studio_cleanplate.jpg" data-asset="v2_08" alt="極鍍車膜車體美容 光的工藝室背景光棚">
+    </div>
+
+    <div class="wrap hero-top">
+      <div class="hero-id">
+        <h1>極鍍車膜車體美容</h1>
+        <div class="rating-pill" aria-label="Google 評分 5.0 星，130 則評論">
+          <b>★★★★★ 5.0</b><span>· 130 則車主評論</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="https://lin.ee/ZqJf1s1" target="_blank" rel="noopener">LINE 專人諮詢</a>
+        <a class="btn btn-ghost" href="#act6">進入選配室</a>
+      </div>
+    </div>
+
+    <div class="hero-sandwich">
+      <div class="hero-giant" data-parallax="26">
+        <small>ATELIER OF LIGHT</small>
+        <span>光的工藝室</span>
+      </div>
+      <div class="hero-car-plane" data-parallax="-10">
+        <img class="png-cutout" src="img/v2_07_car_green.png" data-asset="v2_07" data-chroma="green" alt="黑曜車體於光棚中景視差呈現">
+      </div>
+      <div class="hero-fg-plane" data-parallax="-26" aria-hidden="true">
+        <img class="png-cutout" src="img/v2_09_hero_fg_green.png" data-asset="v2_09" data-chroma="green" alt="">
+      </div>
+    </div>
+
+    <div class="wrap hero-foot">
+      <span>PPF 犀牛皮 · 陶瓷鍍膜 · 改色包膜 · 客製彩貼</span>
+      <span>以光線讀懂漆面微米肌理，為每一台車訂製專屬反射率</span>
+    </div>
+  </section>
+
+  <!-- ==================== ACT 2: 黏土揭露 (02 / 01) ==================== -->
+  <section id="act2" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">ACT 02 · CLAY REVEAL</span>
+          <h2 class="sec-h">從白黏土形體，刷出真實漆光</h2>
+          <p class="sec-p">移動滑鼠或以指尖滑動畫面，將造型白黏土層層刷除，感受極鍍手工整平與鏡面封存後的深邃光澤。</p>
+        </div>
+        <button id="clayToggle" class="btn btn-ghost" type="button">完整顯示真實漆面</button>
+      </div>
+
+      <div id="clayStage" class="clay-stage" role="region" aria-label="黏土揭露互動畫布">
+        <img class="clay-layer clay-base" src="img/v2_02_clay.jpg" data-asset="v2_02" alt="白黏土素坯車體底層">
+        <div class="clay-grain" aria-hidden="true"></div>
+        <img id="clayReal" class="clay-layer clay-real" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="刷除黏土後的真實鏡面漆澤">
+        <div id="clayReticle" class="clay-reticle" aria-hidden="true"></div>
+        <div class="clay-hud">
+          <span class="chip" id="clayHint">滑動或拖曳刷除白黏土</span>
+          <a class="btn btn-gold btn-sm" href="https://lin.ee/ZqJf1s1" target="_blank" rel="noopener">預約漆面檢測</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT 3: 三光色切換 + 法線打光差分滑桿 ==================== -->
+  <section id="act3" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">ACT 03 · THREE-LIGHT STUDIO</span>
+          <h2 class="sec-h">三種色溫光棚，檢驗真實折射</h2>
+          <p class="sec-p">在暖夕陽、自然白與藍調夜三種光色間即時切換，結合曲面法線反光與差分滑桿檢視漆面透亮光澤。</p>
+        </div>
+        <span class="chip" id="lightSpec">暖夕陽 · 3200K 琥珀金光</span>
+      </div>
+
+      <div id="lightStage" class="light-stage" data-light="sunset" data-normal="img/v2_04_normal.jpg">
+        <img class="light-img light-base" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="標準車體漆面基底">
+        <img id="lightGloss" class="light-img light-gloss" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="極鍍光澤與防護差分視圖">
+        <canvas id="lightNormalCanvas" class="light-normal-canvas" aria-hidden="true"></canvas>
+        <div class="light-overlay" aria-hidden="true"></div>
+        <div class="light-beam" aria-hidden="true"></div>
+        <div id="splitLine" class="split-line" aria-hidden="true"></div>
+      </div>
+
+      <div class="light-bar">
+        <div>
+          <span class="cfg-label">光色切換（三光色調校）</span>
+          <div class="seg-group" role="group" aria-label="光色選擇">
+            <button class="seg-btn active" type="button" data-set-light="sunset" data-label="暖夕陽 · 3200K 琥珀金光">暖夕陽</button>
+            <button class="seg-btn" type="button" data-set-light="daylight" data-label="自然白 · 5600K 無影光棚">自然白</button>
+            <button class="seg-btn" type="button" data-set-light="night" data-label="藍調夜 · 7200K 冷冽夜色">藍調夜</button>
+          </div>
+        </div>
+        <div class="slider-box">
+          <div class="slider-meta">
+            <label for="glossRange">光澤差分與折射深度</label>
+            <strong id="glossVal">64%</strong>
+          </div>
+          <input id="glossRange" type="range" min="15" max="100" value="64" aria-label="光澤差分滑桿">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT 4: 熱點對焦 + 四大項目資訊卡 ==================== -->
+  <section id="act4" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">ACT 04 · FOCUS HOTSPOTS</span>
+          <h2 class="sec-h">點選車身熱點，景深對焦四項工藝</h2>
+          <p class="sec-p">點選任一車身光點即可鎖定局部焦點並虛化周圍背景，深入檢視 PPF、鍍膜、改色包膜與客製彩貼細節。</p>
+        </div>
+      </div>
+
+      <div class="hs-grid">
+        <div id="hsStage" class="hs-stage is-focused" style="--fx:28%;--fy:58%" data-depth="img/v2_03_depth.jpg">
+          <img class="hs-bg" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="全車熱點檢視背景層">
+          <img class="hs-focus-layer" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="" aria-hidden="true">
+          <div class="hs-depth-glow" aria-hidden="true"></div>
+
+          <button class="pin active" type="button" style="--px:28%;--py:58%" data-hs="ppf" aria-label="對焦 PPF 犀牛皮">01</button>
+          <button class="pin" type="button" style="--px:52%;--py:36%" data-hs="ceramic" aria-label="對焦 陶瓷鍍膜">02</button>
+          <button class="pin" type="button" style="--px:64%;--py:60%" data-hs="wrap" aria-label="對焦 改色包膜">03</button>
+          <button class="pin" type="button" style="--px:80%;--py:48%" data-hs="livery" aria-label="對焦 客製彩貼">04</button>
+
+          <button id="hsReset" class="chip hs-reset" type="button">切換全車清晰</button>
+        </div>
+
+        <aside class="hs-card" aria-live="polite">
+          <div class="hs-card-media">
+            <img class="active" data-card-img="ppf" src="img/v2_10_ppf_macro.jpg" data-asset="v2_10" alt="PPF 犀牛皮漆面保護膜微距細節">
+            <img data-card-img="ceramic" src="img/v2_12_coating_beading.jpg" data-asset="v2_12" alt="高結晶陶瓷鍍膜疏水水珠光澤">
+            <img data-card-img="wrap" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="全車客製改色包膜光澤質感">
+            <img data-card-img="livery" src="img/v2_14_env_night.jpg" data-asset="v2_14" alt="客製化車身線條與夜色視覺呈現">
+          </div>
+          <div class="hs-card-body">
+            <div class="hs-tabs" role="tablist">
+              <button class="hs-tab active" type="button" data-hs="ppf">PPF</button>
+              <button class="hs-tab" type="button" data-hs="ceramic">鍍膜</button>
+              <button class="hs-tab" type="button" data-hs="wrap">包膜</button>
+              <button class="hs-tab" type="button" data-hs="livery">彩貼</button>
+            </div>
+            <h3 id="hsTitle" class="hs-title">PPF 隱形犀牛皮保護膜</h3>
+            <p id="hsDesc" class="hs-desc">專為迎風面與全車高風險區域設計，結合高光透光學 TPU 與熱修復表層，抵禦高速跳石與細紋。</p>
+            <ul id="hsList" class="hs-list">
+              <li>專車版型微調，內折無痕包覆</li>
+              <li>日常太陽紋受溫自動回彈修護</li>
+              <li>維持原廠漆面厚度與清澈折射</li>
+            </ul>
+            <a class="btn btn-gold" href="https://lin.ee/ZqJf1s1" target="_blank" rel="noopener">LINE 詢問施工細節</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT 5: 工藝編輯視差大數字夾層 (10 / 11 / 12) ==================== -->
+  <section id="act5" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">ACT 05 · CRAFT EDITORIAL</span>
+          <h2 class="sec-h">在看不見的毫米裡，立下標準</h2>
+        </div>
+      </div>
+
+      <div class="ed-stack">
+        <article class="ed-row">
+          <span class="ed-num" data-parallax="36" aria-hidden="true">01</span>
+          <div class="ed-media" data-parallax="-14">
+            <img src="img/v2_10_ppf_macro.jpg" data-asset="v2_10" alt="PPF 犀牛皮光學膜面與微米收邊微距特寫">
+          </div>
+          <div class="ed-copy">
+            <h3>光學級 PPF 微米包覆與隱形收邊</h3>
+            <p>近距離檢視每一道鈑件接縫與燈組邊緣，採低張力順紋貼合與內折收邊工法，讓防護膜宛如第二層原廠金油般通透隱形。</p>
+            <div class="ed-quote">「真正的隱形防護，是即使貼近十公分檢視，依然只看得見純粹的漆面光澤。」</div>
+          </div>
+        </article>
+
+        <article class="ed-row rev">
+          <span class="ed-num" data-parallax="36" aria-hidden="true">02</span>
+          <div class="ed-media is-layered" data-parallax="-12">
+            <img class="ed-bg-studio" src="img/v2_08_studio_cleanplate.jpg" data-asset="v2_08" alt="無塵光室檢驗環境">
+            <img class="ed-polisher-fg png-cutout" src="img/v2_11_polisher_fg_green.png" data-asset="v2_11" data-chroma="green" data-parallax="-20" alt="職人於無影光室進行漆面拋光整平">
+          </div>
+          <div class="ed-copy">
+            <h3>多角度無影光室職人拋光除紋</h3>
+            <p>施工前以不同色溫燈軌掃描全車橘皮、洗車太陽紋與細微水漬，先透過細緻分段拋光還原最純淨的漆面基底，才進行保護層封存。</p>
+            <div class="ed-quote">「光線是最誠實的品檢師——不靠修圖，每一道倒影都經得起近距離審視。」</div>
+          </div>
+        </article>
+
+        <article class="ed-row">
+          <span class="ed-num" data-parallax="36" aria-hidden="true">03</span>
+          <div class="ed-media" data-parallax="-14">
+            <img src="img/v2_12_coating_beading.jpg" data-asset="v2_12" alt="高結晶陶瓷鍍膜飽滿疏水水珠微距特寫">
+          </div>
+          <div class="ed-copy">
+            <h3>極致疏水結晶與 5.0 星口碑承諾</h3>
+            <p>高密度陶瓷分子緊密鍵結於金油層表層，帶來飽滿挺立的水珠張力與抗污自潔力，累積 130 則 5.0 星真實車主肯定。</p>
+            <div class="ed-quote">極鍍車膜車體美容 · Google 5.0 ★（130 則評論）· 預約制一對一交車驗收</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT 6: 選配室 (01 / 06 / 13 / 14 + 05 paintmask) ==================== -->
+  <section id="act6" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">ACT 06 · ATELIER CONFIGURATOR</span>
+          <h2 class="sec-h">專屬光室選配，一鍵帶入 LINE 預約</h2>
+          <p class="sec-p">點選六款質感色票與輪圈、白晝／夜色賞車環境，即時合成專屬配置文字，複製後直接開啟 LINE 與技師討論。</p>
+        </div>
+      </div>
+
+      <div class="cfg-grid">
+        <div id="cfgStage" class="cfg-stage use-paintmask" data-env="studio">
+          <img id="cfgImg" src="img/v2_01_car_master.jpg" data-asset="v2_01" alt="專屬選配車色與環境模擬預覽">
+          <div id="cfgTint" class="cfg-tint" aria-hidden="true"></div>
+          <div class="cfg-env" aria-hidden="true"></div>
+          <div class="cfg-badges">
+            <span class="chip" id="cfgColorBadge">色票：黑曜原漆</span>
+            <span class="chip" id="cfgWheelBadge">輪圈：鍛造黑曜五幅 · 暗室光棚</span>
+          </div>
+        </div>
+
+        <div class="cfg-panel">
+          <div>
+            <span class="cfg-label">01 選擇車色色票（漆面遮罩混色）</span>
+            <div class="swatches" role="group" aria-label="六款車色選擇">
+              <button class="sw active" type="button" data-color="#14161A" data-op="0.38" data-cname="黑曜原漆"><i style="background:#14161A"></i>黑曜原漆</button>
+              <button class="sw" type="button" data-color="#C9A96E" data-op="0.76" data-cname="香檳鎏金"><i style="background:#C9A96E"></i>香檳鎏金</button>
+              <button class="sw" type="button" data-color="#DCD5C7" data-op="0.68" data-cname="象牙陶瓷"><i style="background:#DCD5C7"></i>象牙陶瓷</button>
+              <button class="sw" type="button" data-color="#6A7178" data-op="0.72" data-cname="消光鈦灰"><i style="background:#6A7178"></i>消光鈦灰</button>
+              <button class="sw" type="button" data-color="#1F4A36" data-op="0.80" data-cname="英倫深綠"><i style="background:#1F4A36"></i>英倫深綠</button>
+              <button class="sw" type="button" data-color="#8A2426" data-op="0.78" data-cname="熔岩緋紅"><i style="background:#8A2426"></i>熔岩緋紅</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="cfg-label">02 輪圈搭配風格</span>
+            <div class="seg-group" role="group" aria-label="輪圈風格">
+              <button class="seg-btn active" type="button" data-wheel="鍛造黑曜五幅" data-wheel-img="img/v2_01_car_master.jpg" data-wheel-filter="none">鍛造黑曜五幅</button>
+              <button class="seg-btn" type="button" data-wheel="香檳拉絲多幅" data-wheel-img="img/v2_06_wheelB.jpg" data-wheel-filter="none">香檳拉絲多幅</button>
+              <button class="seg-btn" type="button" data-wheel="鈦灰競技放射" data-wheel-img="img/v2_06_wheelB.jpg" data-wheel-filter="contrast(1.06) saturate(.88)">鈦灰競技放射</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="cfg-label">03 預覽光線環境</span>
+            <div class="seg-group" role="group" aria-label="賞車環境">
+              <button class="seg-btn active" type="button" data-env-btn="studio" data-ename="暗室光棚" data-env-img="">暗室光棚</button>
+              <button class="seg-btn" type="button" data-env-btn="day" data-ename="白晝日光" data-env-img="img/v2_13_env_day.jpg">白晝日光</button>
+              <button class="seg-btn" type="button" data-env-btn="night" data-ename="都會夜色" data-env-img="img/v2_14_env_night.jpg">都會夜色</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="cfg-label">04 您的專屬配置摘要</span>
+            <div id="cfgSummary" class="cfg-summary"></div>
+          </div>
+
+          <button id="cfgGoLine" class="btn btn-gold" type="button">複製配置並開啟 LINE 預約</button>
+          <div id="cfgToast" class="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <strong style="font-family:var(--serif);font-size:18px;color:var(--ivory);letter-spacing:.08em">極鍍車膜車體美容</strong>
+        <p style="margin-top:6px">★★★★★ 5.0 星（130 則評論）｜PPF 犀牛皮 · 陶瓷鍍膜 · 改色包膜 · 客製彩貼</p>
+      </div>
+      <a class="btn btn-gold" href="https://lin.ee/ZqJf1s1" target="_blank" rel="noopener">立即透過 LINE 預約諮詢</a>
+    </div>
+    <p class="disclaimer">
+      【AI 示意與提案聲明】本頁為「極鍍車膜車體美容 v2 光的工藝室」數位視覺概念提案，頁面中光影模擬、車體色票預覽與 v2 視覺素材（v2_01–v2_14）係 AI 示意呈現，實際膜料色澤、折射質感與施工方式均以現場實樣與技師車況評估為準。本頁未列任何報價資訊，詳情請洽官方 LINE。
+    </p>
+  </div>
+</footer>
+
+<!-- 手機置底列 -->
+<div class="m-bar" role="region" aria-label="手機快速預約列">
+  <div class="m-bar-info">
+    <strong>極鍍車膜車體美容</strong>
+    <span>★ 5.0 · 130 則評論</span>
+  </div>
+  <a class="btn btn-gold btn-sm" href="https://lin.ee/ZqJf1s1" target="_blank" rel="noopener">LINE 預約諮詢</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script>
+window.addEventListener('DOMContentLoaded',function(){
+  const LINE_URL='https://lin.ee/ZqJf1s1';
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch=('ontouchstart' in window)||navigator.maxTouchPoints>0||window.matchMedia('(pointer: coarse)').matches;
+  const isMobile=window.matchMedia('(max-width: 768px)').matches;
+
+  /* --- Auto Chroma-Key Safeguard for *_green.png (no-op if PNG already transparent) --- */
+  function processGreenCutout(img){
+    if(!img||img.dataset.chromaDone==='1'||!img.naturalWidth)return;
+    try{
+      const maxDim=isMobile?960:1600;
+      const scale=Math.min(1,maxDim/Math.max(img.naturalWidth,img.naturalHeight));
+      const w=Math.max(1,Math.round(img.naturalWidth*scale));
+      const h=Math.max(1,Math.round(img.naturalHeight*scale));
+      const c=document.createElement('canvas');
+      c.width=w;c.height=h;
+      const ctx=c.getContext('2d',{willReadFrequently:true});
+      ctx.drawImage(img,0,0,w,h);
+      const id=ctx.getImageData(0,0,w,h);
+      const d=id.data;
+      const pts=[[4,4],[w-5,4],[4,h-5],[w-5,h-5]];
+      let greenCorners=0;
+      for(const [px,py] of pts){
+        const i=(Math.max(0,py)*w+Math.max(0,px))*4;
+        const r=d[i],g=d[i+1],b=d[i+2],a=d[i+3];
+        if(a>235&&g>110&&g>r*1.28&&g>b*1.28)greenCorners++;
+      }
+      if(greenCorners<2){img.dataset.chromaDone='1';return;}
+      for(let i=0;i<d.length;i+=4){
+        const r=d[i],g=d[i+1],b=d[i+2],a=d[i+3];
+        if(a===0)continue;
+        const maxRB=r>b?r:b;
+        const excess=g-maxRB;
+        if(g>95&&excess>28){
+          const k=Math.min(1,(excess-28)/42);
+          d[i+3]=Math.round(a*(1-k));
+          if(d[i+3]>0&&g>maxRB)d[i+1]=Math.round(maxRB+(g-maxRB)*(1-k*0.85));
+        }else if(excess>12&&g>80){
+          d[i+1]=Math.round(maxRB+(excess-12)*0.45);
+        }
+      }
+      ctx.putImageData(id,0,0);
+      img.dataset.chromaDone='1';
+      img.src=c.toDataURL('image/png');
+    }catch(e){
+      img.dataset.chromaDone='1';
+    }
+  }
+  document.querySelectorAll('img[data-chroma="green"]').forEach(img=>{
+    if(img.complete&&img.naturalWidth){processGreenCutout(img);}
+    else{img.addEventListener('load',()=>processGreenCutout(img),{once:true});}
+  });
+
+  /* --- Act 2: Clay Reveal --- */
+  const clayStage=document.getElementById('clayStage');
+  const clayReal=document.getElementById('clayReal');
+  const clayReticle=document.getElementById('clayReticle');
+  const clayToggle=document.getElementById('clayToggle');
+  const clayHint=document.getElementById('clayHint');
+  let clayFull=false;
+
+  function moveClay(clientX,clientY,radius){
+    if(!clayStage||clayFull)return;
+    const rect=clayStage.getBoundingClientRect();
+    const x=Math.max(0,Math.min(rect.width,clientX-rect.left));
+    const y=Math.max(0,Math.min(rect.height,clientY-rect.top));
+    clayReal.style.setProperty('--x',x+'px');
+    clayReal.style.setProperty('--y',y+'px');
+    clayReal.style.setProperty('--r',(radius||(isMobile?82:130))+'px');
+    clayReticle.style.setProperty('--x',x+'px');
+    clayReticle.style.setProperty('--y',y+'px');
+    clayReticle.style.setProperty('--r',(radius||(isMobile?82:130))+'px');
+  }
+  if(clayStage){
+    clayStage.addEventListener('pointermove',e=>moveClay(e.clientX,e.clientY,e.buttons?165:(isMobile?92:132)));
+    clayStage.addEventListener('pointerdown',e=>{
+      moveClay(e.clientX,e.clientY,isMobile?105:165);
+      if(clayHint)clayHint.textContent='持續滑動檢視真實漆光';
+    });
+    clayToggle.addEventListener('click',()=>{
+      clayFull=!clayFull;
+      clayStage.classList.toggle('is-full',clayFull);
+      clayToggle.textContent=clayFull?'重置白黏土檢視':'完整顯示真實漆面';
+      if(clayHint)clayHint.textContent=clayFull?'已完整揭露真實鏡面漆澤':'滑動或拖曳刷除白黏土';
+    });
+  }
+
+  /* --- Act 3: Three Light Studio + Normal-Assisted Relight + Gloss Diff Slider --- */
+  const lightStage=document.getElementById('lightStage');
+  const lightGloss=document.getElementById('lightGloss');
+  const lightNormalCanvas=document.getElementById('lightNormalCanvas');
+  const splitLine=document.getElementById('splitLine');
+  const glossRange=document.getElementById('glossRange');
+  const glossVal=document.getElementById('glossVal');
+  const lightSpec=document.getElementById('lightSpec');
+
+  const LIGHT_PROFILES={
+    sunset:{dir:[-0.58,-0.46,0.67],rgb:[242,174,98]},
+    daylight:{dir:[0.05,-0.78,0.62],rgb:[246,244,238]},
+    night:{dir:[0.54,-0.44,0.72],rgb:[104,168,214]}
+  };
+  let normalCache=null;
+
+  function renderNormalLight(){
+    if(!normalCache||!lightNormalCanvas)return;
+    const {w,h,data}=normalCache;
+    const mode=lightStage.dataset.light||'sunset';
+    const prof=LIGHT_PROFILES[mode]||LIGHT_PROFILES.sunset;
+    const pct=Number(glossRange?glossRange.value:64)/100;
+    const ctx=lightNormalCanvas.getContext('2d');
+    const out=ctx.createImageData(w,h);
+    const od=out.data;
+    const [lx,ly,lz]=prof.dir;
+    const [cr,cg,cb]=prof.rgb;
+    const hx=lx*0.5,hy=ly*0.5,hz=(lz+1)*0.5;
+    const hLen=Math.hypot(hx,hy,hz)||1;
+    const nhx=hx/hLen,nhy=hy/hLen,nhz=hz/hLen;
+    for(let i=0;i<data.length;i+=4){
+      const nx=data[i]/127.5-1;
+      const ny=data[i+1]/127.5-1;
+      const nz=data[i+2]/127.5-1;
+      const diff=Math.max(0,nx*lx+ny*ly+nz*lz);
+      const spec=Math.pow(Math.max(0,nx*nhx+ny*nhy+nz*nhz),14)*pct*1.35;
+      const k=Math.min(1.4,diff*0.72+spec);
+      od[i]=Math.min(255,cr*k);
+      od[i+1]=Math.min(255,cg*k);
+      od[i+2]=Math.min(255,cb*k);
+      od[i+3]=Math.min(255,Math.round(110+spec*135));
+    }
+    ctx.putImageData(out,0,0);
+  }
+  if(lightStage&&lightStage.dataset.normal&&lightNormalCanvas){
+    const nImg=new Image();
+    nImg.onload=function(){
+      try{
+        const w=Math.min(480,nImg.naturalWidth);
+        const h=Math.max(1,Math.round(nImg.naturalHeight*(w/nImg.naturalWidth)));
+        lightNormalCanvas.width=w;
+        lightNormalCanvas.height=h;
+        const off=document.createElement('canvas');
+        off.width=w;off.height=h;
+        const octx=off.getContext('2d',{willReadFrequently:true});
+        octx.drawImage(nImg,0,0,w,h);
+        normalCache={w,h,data:octx.getImageData(0,0,w,h).data};
+        renderNormalLight();
+      }catch(e){}
+    };
+    nImg.src=lightStage.dataset.normal;
+  }
+
+  document.querySelectorAll('[data-set-light]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('[data-set-light]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      lightStage.dataset.light=btn.dataset.setLight;
+      lightSpec.textContent=btn.dataset.label;
+      renderNormalLight();
+    });
+  });
+  function updateGloss(v){
+    const pct=Number(v);
+    lightGloss.style.setProperty('--split',pct+'%');
+    if(lightNormalCanvas)lightNormalCanvas.style.setProperty('--split',pct+'%');
+    splitLine.style.setProperty('--split',pct+'%');
+    const ratio=pct/100;
+    lightGloss.style.setProperty('--g-con',(0.98+ratio*0.32).toFixed(2));
+    lightGloss.style.setProperty('--g-bri',(0.94+ratio*0.18).toFixed(2));
+    lightGloss.style.setProperty('--g-sat',(0.95+ratio*0.30).toFixed(2));
+    glossVal.textContent=pct+'%';
+    renderNormalLight();
+  }
+  if(glossRange){
+    updateGloss(glossRange.value);
+    glossRange.addEventListener('input',e=>updateGloss(e.target.value));
+  }
+
+  /* --- Act 4: Hotspots Focus & Service Cards --- */
+  const HS_DATA={
+    ppf:{
+      fx:'28%',fy:'58%',
+      title:'PPF 隱形犀牛皮保護膜',
+      desc:'專為迎風面與全車高風險區域設計，結合高光透光學 TPU 與熱修復表層，抵禦高速跳石與細紋。',
+      items:['專車版型微調，內折無痕包覆','日常太陽紋受溫自動回彈修護','維持原廠漆面厚度與清澈折射']
+    },
+    ceramic:{
+      fx:'52%',fy:'36%',
+      title:'高結晶陶瓷漆面鍍膜',
+      desc:'針對潔淨整平後的金油層建構緻密結晶防護網，強化潑水自潔性並放大深邃鏡面折射。',
+      items:['多道無影光室拋光除紋前置作業','強效疏水抗酸雨，日常洗車更省力','呈現濕潤油亮的高光澤深邃感']
+    },
+    wrap:{
+      fx:'64%',fy:'60%',
+      title:'全車質感改色包膜',
+      desc:'精選歐美鑄造級改色膜料，提供金屬光澤、消光緞面與陶瓷色系，不傷原漆即可煥然一新。',
+      items:['折角順紋低張力貼合，細節自然隱形','兼具外觀變換與基礎日常漆面防護','日後可完整移除，保留原廠漆面價值']
+    },
+    livery:{
+      fx:'80%',fy:'48%',
+      title:'客製化賽道與線條彩貼',
+      desc:'依車身腰線與比例量身放樣，將品牌語彙、賽道拉線或局部跳色精準化為獨一無二的視覺記憶。',
+      items:['依實車曲面比例客製排版校對','耐候抗 UV 印製與細膩手工對線','可與 PPF 或改色膜疊加整合施工']
+    }
+  };
+  const hsStage=document.getElementById('hsStage');
+  const hsTitle=document.getElementById('hsTitle');
+  const hsDesc=document.getElementById('hsDesc');
+  const hsList=document.getElementById('hsList');
+  const hsReset=document.getElementById('hsReset');
+
+  function selectHotspot(key){
+    const d=HS_DATA[key];
+    if(!d)return;
+    hsStage.classList.add('is-focused');
+    hsStage.style.setProperty('--fx',d.fx);
+    hsStage.style.setProperty('--fy',d.fy);
+    hsReset.textContent='切換全車清晰';
+    document.querySelectorAll('[data-hs]').forEach(el=>el.classList.toggle('active',el.dataset.hs===key));
+    document.querySelectorAll('[data-card-img]').forEach(img=>img.classList.toggle('active',img.dataset.cardImg===key));
+    hsTitle.textContent=d.title;
+    hsDesc.textContent=d.desc;
+    hsList.innerHTML=d.items.map(t=>'<li>'+t+'</li>').join('');
+  }
+  document.querySelectorAll('[data-hs]').forEach(btn=>btn.addEventListener('click',()=>selectHotspot(btn.dataset.hs)));
+  if(hsReset){
+    hsReset.addEventListener('click',()=>{
+      const focused=hsStage.classList.toggle('is-focused');
+      hsReset.textContent=focused?'切換全車清晰':'重新鎖定焦點';
+    });
+  }
+
+  /* --- Act 6: Configurator (01 / 06 / 13 / 14 + 05 paintmask) --- */
+  const cfgStage=document.getElementById('cfgStage');
+  const cfgImg=document.getElementById('cfgImg');
+  const cfgTint=document.getElementById('cfgTint');
+  const cfgColorBadge=document.getElementById('cfgColorBadge');
+  const cfgWheelBadge=document.getElementById('cfgWheelBadge');
+  const cfgSummary=document.getElementById('cfgSummary');
+  const cfgToast=document.getElementById('cfgToast');
+  const cfgGoLine=document.getElementById('cfgGoLine');
+
+  const cfgState={
+    color:'黑曜原漆',
+    wheel:'鍛造黑曜五幅',
+    wheelImg:'img/v2_01_car_master.jpg',
+    wheelFilter:'none',
+    envKey:'studio',
+    env:'暗室光棚',
+    envImg:''
+  };
+  function renderCfg(){
+    const showEnvPhoto=cfgState.envKey!=='studio'&&cfgState.envImg;
+    const targetSrc=showEnvPhoto?cfgState.envImg:cfgState.wheelImg;
+    if(cfgImg.getAttribute('src')!==targetSrc){
+      cfgImg.setAttribute('src',targetSrc);
+    }
+    cfgImg.style.filter=showEnvPhoto?'none':cfgState.wheelFilter;
+    cfgStage.classList.toggle('use-paintmask',!showEnvPhoto);
+    cfgColorBadge.textContent='色票：'+cfgState.color;
+    cfgWheelBadge.textContent='輪圈：'+cfgState.wheel+' · '+cfgState.env;
+    cfgSummary.textContent='【極鍍車膜車體美容｜專屬光室配置】車色：'+cfgState.color+'｜輪圈風格：'+cfgState.wheel+'｜賞車環境：'+cfgState.env+'｜想透過 LINE 預約專人評估與施工時段。';
+  }
+  document.querySelectorAll('.sw').forEach(sw=>{
+    sw.addEventListener('click',()=>{
+      document.querySelectorAll('.sw').forEach(x=>x.classList.remove('active'));
+      sw.classList.add('active');
+      cfgTint.style.background=sw.dataset.color;
+      cfgTint.style.opacity=sw.dataset.op||'0.72';
+      cfgState.color=sw.dataset.cname;
+      renderCfg();
+    });
+  });
+  document.querySelectorAll('[data-wheel]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('[data-wheel]').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      cfgState.wheel=b.dataset.wheel;
+      cfgState.wheelImg=b.dataset.wheelImg||'img/v2_01_car_master.jpg';
+      cfgState.wheelFilter=b.dataset.wheelFilter||'none';
+      if(cfgState.envKey!=='studio'){
+        cfgState.envKey='studio';
+        cfgState.env='暗室光棚';
+        cfgState.envImg='';
+        cfgStage.dataset.env='studio';
+        document.querySelectorAll('[data-env-btn]').forEach(x=>x.classList.toggle('active',x.dataset.envBtn==='studio'));
+      }
+      renderCfg();
+    });
+  });
+  document.querySelectorAll('[data-env-btn]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('[data-env-btn]').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      cfgState.envKey=b.dataset.envBtn;
+      cfgState.env=b.dataset.ename;
+      cfgState.envImg=b.dataset.envImg||'';
+      cfgStage.dataset.env=cfgState.envKey;
+      renderCfg();
+    });
+  });
+  renderCfg();
+
+  if(cfgGoLine){
+    cfgGoLine.addEventListener('click',async()=>{
+      const text=cfgSummary.textContent;
+      let copied=false;
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(text);
+          copied=true;
+        }
+      }catch(e){}
+      if(!copied){
+        try{
+          const ta=document.createElement('textarea');
+          ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+          document.body.appendChild(ta);ta.select();
+          copied=document.execCommand('copy');
+          document.body.removeChild(ta);
+        }catch(e){}
+      }
+      cfgToast.textContent=copied?'已複製配置文字，正為您開啟 LINE 官方帳號…':'正為您開啟 LINE 官方帳號，可直接貼上配置討論…';
+      window.open(LINE_URL,'_blank','noopener');
+    });
+  }
+
+  /* --- Graceful GSAP + ScrollTrigger + Lenis (Mobile 390 Speed Reduction & Safe Fallback) --- */
+  window.addEventListener('load',function(){
+    if(reduceMotion)return;
+    try{
+      let lenis=null;
+      if(!isTouch&&!isMobile&&typeof Lenis!=='undefined'){
+        lenis=new Lenis({duration:1.1,smoothWheel:true});
+        function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
+        requestAnimationFrame(raf);
+      }
+      if(typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined'){
+        gsap.registerPlugin(ScrollTrigger);
+        if(lenis){lenis.on('scroll',ScrollTrigger.update);}
+        const factor=isMobile?0.25:1;
+        document.querySelectorAll('[data-parallax]').forEach(el=>{
+          const speed=Number(el.dataset.parallax||0)*factor;
+          if(!speed)return;
+          gsap.to(el,{
+            y:speed*2.4,
+            ease:'none',
+            scrollTrigger:{trigger:el.closest('section')||el,start:'top bottom',end:'bottom top',scrub:true}
+          });
+        });
+        if(!isMobile){
+          document.querySelectorAll('.sec-h,.ed-copy').forEach(el=>{
+            gsap.from(el,{
+              y:24,opacity:0,duration:.75,ease:'power3.out',
+              scrollTrigger:{trigger:el,start:'top 88%',once:true}
+            });
+          });
+        }
+      }
+    }catch(err){
+      /* CDN 載入失敗時靜默降級，全站原生互動維持可用 */
+    }
+  });
+});
+</script>
+</body>
+</html>
