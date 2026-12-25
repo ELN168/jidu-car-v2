@@ -1433,8 +1433,10 @@ body{font-size:16px}
               <button class="sw active" type="button" data-color="#14161A" data-op="0.38" data-cname="槍灰原漆"><i style="background:#14161A"></i>槍灰原漆</button>
               <button class="sw" type="button" data-color="#C9A96E" data-op="0.76" data-cname="香檳鎏金"><i style="background:#C9A96E"></i>香檳鎏金</button>
               <button class="sw" type="button" data-color="#DCD5C7" data-op="0.68" data-cname="象牙陶瓷"><i style="background:#DCD5C7"></i>象牙陶瓷</button>
-              <button class="sw" type="button" data-color="#6A7178" data-op="0.72" data-cname="消光鈦灰"><i style="background:#6A7178"></i>消光鈦灰</button>
-              <button class="sw" type="button" data-color="#1F4A36" data-op="0.80" data-cname="英倫深綠"><i style="background:#1F4A36"></i>英倫深綠</button>
+              <button class="sw" type="button" data-color="#6A7178" data-op="0.72" data-cname="消光鈦灰" data-img="img/car-color-matte-grey.webp"><i style="background:#6A7178"></i>消光鈦灰</button>
+              <button class="sw" type="button" data-color="#1F4A36" data-op="0.80" data-cname="英倫深綠" data-img="img/car-color-deep-green.webp"><i style="background:#1F4A36"></i>英倫深綠</button>
+              <button class="sw" type="button" data-color="#0A0A0C" data-op="0" data-cname="黑曜黑" data-img="img/car-color-obsidian-black.webp"><i style="background:#0A0A0C"></i>黑曜黑</button>
+              <button class="sw" type="button" data-color="#1C1C1E" data-op="0" data-cname="消光黑" data-img="img/car-color-matte-black.webp"><i style="background:#1C1C1E"></i>消光黑</button>
               <button class="sw" type="button" data-color="#8A2426" data-op="0.78" data-cname="熔岩緋紅"><i style="background:#8A2426"></i>熔岩緋紅</button>
             </div>
           </div>
@@ -1713,7 +1715,7 @@ window.addEventListener('DOMContentLoaded',function(){
   const cfgGoLine=document.getElementById('cfgGoLine');
 
   const cfgState={
-    color:'槍灰原漆',
+    color:'槍灰原漆',colorImg:'',
     wheel:'銀色五輻原廠圈',
     wheelImg:'img/v2_01_car_master.webp',
     wheelFilter:'none',
@@ -1724,7 +1726,7 @@ window.addEventListener('DOMContentLoaded',function(){
   const cfgEnvImg=document.getElementById('cfgEnvImg');
   function renderCfg(){
     const showEnvPhoto=cfgState.envKey!=='studio'&&cfgState.envImg;
-    const targetSrc=showEnvPhoto?'img/v2_07_car_green.webp':cfgState.wheelImg;
+    const targetSrc=showEnvPhoto?'img/v2_07_car_green.webp':(cfgState.colorImg||cfgState.wheelImg);
     if(cfgImg.getAttribute('src')!==targetSrc){
       cfgImg.setAttribute('src',targetSrc);
     }
@@ -1735,7 +1737,7 @@ window.addEventListener('DOMContentLoaded',function(){
     cfgStage.classList.toggle('env-photo',!!showEnvPhoto);
     cfgImg.style.filter=showEnvPhoto?'':cfgState.wheelFilter;
     cfgStage.classList.toggle('use-paintmask',!showEnvPhoto);
-    cfgTint.style.opacity=showEnvPhoto?'0':(cfgTint.dataset.op||'0.45');
+    cfgTint.style.opacity=(showEnvPhoto||cfgState.colorImg)?'0':(cfgTint.dataset.op||'0.45');
     cfgColorBadge.textContent='色票：'+cfgState.color;
     cfgWheelBadge.textContent='輪圈：'+cfgState.wheel+' · '+cfgState.env;
     cfgSummary.textContent='【極鍍車膜車體美容｜專屬光室配置】車色：'+cfgState.color+'｜輪圈風格：'+cfgState.wheel+'｜賞車環境：'+cfgState.env+'｜想透過 電話預約專人評估與施工時段。';
@@ -1747,7 +1749,7 @@ window.addEventListener('DOMContentLoaded',function(){
       cfgTint.style.background=sw.dataset.color;
       cfgTint.dataset.op=sw.dataset.op||'0.72';
       cfgTint.style.opacity=cfgTint.dataset.op;
-      cfgState.color=sw.dataset.cname;
+      cfgState.color=sw.dataset.cname;cfgState.colorImg=sw.dataset.img||'';
       renderCfg();
     });
   });
@@ -1844,5 +1846,5 @@ window.addEventListener('DOMContentLoaded',function(){
   })();
 });
 </script>
-</body>
+<script>["car-color-obsidian-black","car-color-matte-black","car-color-matte-grey","car-color-deep-green"].forEach(n=>{const i=new Image();i.src="img/"+n+".webp"});</script></body>
 </html>
